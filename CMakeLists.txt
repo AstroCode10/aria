@@ -1,4 +1,4 @@
-cmake_minimum_required(version 3.16)
+cmake_minimum_required(VERSION 3.16)
 project(ARIA VERSION 1.0.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
@@ -12,7 +12,7 @@ else()
 endif()
 
 include_directories(include)
-file(GLOBAL_RECURSE SOURCES "src/*cpp")
+file(GLOB_RECURSE SOURCES "src/*cpp")
 add_executable(ARIA main.cpp ${SOURCES})
 
 find_package(Threads REQUIRED)

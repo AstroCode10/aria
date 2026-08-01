@@ -1,0 +1,3 @@
+C:/My Work/Programming/C++/Projects/ARIA/build/CMakeFiles/ARIA.dir
+C:/My Work/Programming/C++/Projects/ARIA/build/CMakeFiles/edit_cache.dir
+C:/My Work/Programming/C++/Projects/ARIA/build/CMakeFiles/rebuild_cache.dir

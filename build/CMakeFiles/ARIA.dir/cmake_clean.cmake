@@ -1,0 +1,17 @@
+file(REMOVE_RECURSE
+  "ARIA.exe"
+  "ARIA.exe.manifest"
+  "ARIA.pdb"
+  "CMakeFiles/ARIA.dir/main.cpp.obj"
+  "CMakeFiles/ARIA.dir/main.cpp.obj.d"
+  "CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj"
+  "CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj.d"
+  "CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj"
+  "CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj.d"
+  "libARIA.dll.a"
+)
+
+# Per-language clean rules from dependency scanning.
+foreach(lang CXX)
+  include(CMakeFiles/ARIA.dir/cmake_clean_${lang}.cmake OPTIONAL)
+endforeach()

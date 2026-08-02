@@ -1,82 +1,64 @@
 // main.cpp
 
-#include "terrain/Graph.hpp"
 #include "terrain/Grid.hpp"
+#include "terrain/Graph.hpp"
+#include "navigation/AStar.hpp"
 
 #include <iostream>
-#include <cmath>
+#include <iomanip>
 
-// Global constants
-constexpr double SLOPE_PENALTY_WEIGHT = 2.0;
+int main() {
+    constexpr size_t WIDTH = 10;
+    constexpr size_t HEIGHT = 10;
 
-// Initializing functions
-const Graph grid_to_graph(const Grid& grid);
-double cal_cost(const size_t& r,
-                const size_t& c,
-                const size_t& new_r,
-                const size_t& new_c,
-                const double& f_elev,
-                const double& t_elev);
+    std::cout << "==========================================\n";
+    std::cout << "        ARIA Navigation Test Run          \n";
+    std::cout << "==========================================\n\n";
 
-// Main program
-int main () {
-    return 0;
-}
+    // 1. Generate Terrain Grid
+    std::cout << "[1/3] Generating " << WIDTH << "x" << HEIGHT << " procedural grid...\n";
+    Grid grid(WIDTH, HEIGHT);
+    grid.generate();
 
-// Function to convert grid to graph
-const Graph grid_to_graph(const Grid& grid) {
-    Graph graph;
+    // 2. Build Directed Physics Graph
+    std::cout << "[2/3] Converting grid to directed physics graph...\n";
+    Graph graph = Graph::grid_to_graph(grid);
 
-    // Iterating through all cells in grid
-    for (size_t row = 0; row < grid.get_height(); row++) {
-        for (size_t col = 0; col < grid.get_width(); col++) {
-            size_t node_id = row * grid.get_width() + col; // Assigning node ID to each node in the graph
-            
-            // Iterating across all possible neigbours of a particular cell
-            for (int r = -1; r <=1; r++) {
-                for (int c = -1; c <= 1; c++) {
-                    if (r == 0 && c == 0) {
-                        continue;
-                    }
+    // Define Start (top-left) and Goal (bottom-right)
+    size_t start_node = 0;
+    size_t goal_node = (HEIGHT * WIDTH) - 1;
 
-                    int new_row = row + r;
-                    int new_col = col + c;
+    std::cout << "      Start Node: " << start_node << " (0, 0)\n";
+    std::cout << "      Goal Node:  " << goal_node << " (" << HEIGHT - 1 << ", " << WIDTH - 1 << ")\n\n";
 
-                    if (new_row >= 0 && static_cast<size_t>(new_row) < grid.get_height() && 
-                        new_col >= 0 && static_cast<size_t>(new_col) < grid.get_width()) {
-                        size_t new_node_id = new_row * grid.get_width() + new_col;
+    // 3. Execute A* Pathfinding
+    std::cout << "[3/3] Running A* path planning...\n";
+    Result result = a_star(graph, start_node, goal_node, WIDTH);
 
-                        // Passing in nodes and elevation to calculate edge weighting
-                        double cost = cal_cost(row,
-                                               col,
-                                               new_row,
-                                               new_col,
-                                               grid.get_elev(row, col),
-                                               grid.get_elev(new_row, new_col));
+    // 4. Print Results
+    if (result.path.empty()) {
+        std::cout << "\nPathfinding Failed: Goal is unreachable or blocked by hazards.\n";
+    } else {
+        std::cout << "\nPath Successfully Found!\n";
+        std::cout << "------------------------------------------\n";
+        std::cout << "Total Steps: " << result.path.size() - 1 << "\n";
+        std::cout << "Total Path Cost: " << std::fixed << std::setprecision(2) 
+                  << result.shortest_path[goal_node] << " units\n";
+        std::cout << "------------------------------------------\n";
+        std::cout << "Waypoint Trajectory (Row, Col):\n";
 
-                        // Adding each edge, neighbour, and weighhting into the graph
-                        graph.add_edge(node_id, new_node_id, cost); 
-                    }
-                }
-            }
+        for (size_t i = 0; i < result.path.size(); ++i) {
+            size_t node = result.path[i];
+            size_t row = node / WIDTH;
+            size_t col = node % WIDTH;
+            double elev = grid.get_elev(row, col);
+
+            std::cout << "  Step " << std::setw(2) << i << " -> Node " << std::setw(3) << node 
+                      << " | Grid (" << row << ", " << col << ")"
+                      << " | Elev: " << std::setw(8) << elev << "m\n";
         }
     }
 
-    return graph;
-}
-
-// Function to calculate edge weighting
-double cal_cost(const size_t& r,
-                const size_t& c,
-                const size_t& new_r,
-                const size_t& new_c,
-                const double& f_elev,
-                const double& t_elev) {
-
-    double dist = std::sqrt(std::pow(r - new_r, 2) + std::pow(c - new_c, 2)); // Calculating Euclidean distance
-
-    // Weighting = Euclidean Distance + 0.2 * max(0, Elevation_target - Elevation_source)
-    double cost = dist + SLOPE_PENALTY_WEIGHT * std::max(0.0, t_elev - f_elev);
-
-    return cost;
+    std::cout << "\n==========================================\n";
+    return 0;
 }

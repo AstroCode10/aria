@@ -86,11 +86,26 @@ CMakeFiles/ARIA.dir/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ARIA.dir/main.cpp.s"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\My Work\Programming\C++\Projects\ARIA\main.cpp" -o CMakeFiles\ARIA.dir\main.cpp.s
 
+CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj: CMakeFiles/ARIA.dir/flags.make
+CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj: CMakeFiles/ARIA.dir/includes_CXX.rsp
+CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj: C:/My\ Work/Programming/C++/Projects/ARIA/src/navigation/AStar.cpp
+CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj: CMakeFiles/ARIA.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj -MF CMakeFiles\ARIA.dir\src\navigation\AStar.cpp.obj.d -o CMakeFiles\ARIA.dir\src\navigation\AStar.cpp.obj -c "C:\My Work\Programming\C++\Projects\ARIA\src\navigation\AStar.cpp"
+
+CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.i"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\My Work\Programming\C++\Projects\ARIA\src\navigation\AStar.cpp" > CMakeFiles\ARIA.dir\src\navigation\AStar.cpp.i
+
+CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.s"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\My Work\Programming\C++\Projects\ARIA\src\navigation\AStar.cpp" -o CMakeFiles\ARIA.dir\src\navigation\AStar.cpp.s
+
 CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj: CMakeFiles/ARIA.dir/flags.make
 CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj: CMakeFiles/ARIA.dir/includes_CXX.rsp
 CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj: C:/My\ Work/Programming/C++/Projects/ARIA/src/terrain/Graph.cpp
 CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj: CMakeFiles/ARIA.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj -MF CMakeFiles\ARIA.dir\src\terrain\Graph.cpp.obj.d -o CMakeFiles\ARIA.dir\src\terrain\Graph.cpp.obj -c "C:\My Work\Programming\C++\Projects\ARIA\src\terrain\Graph.cpp"
 
 CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.i: cmake_force
@@ -105,7 +120,7 @@ CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj: CMakeFiles/ARIA.dir/flags.make
 CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj: CMakeFiles/ARIA.dir/includes_CXX.rsp
 CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj: C:/My\ Work/Programming/C++/Projects/ARIA/src/terrain/Grid.cpp
 CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj: CMakeFiles/ARIA.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj -MF CMakeFiles\ARIA.dir\src\terrain\Grid.cpp.obj.d -o CMakeFiles\ARIA.dir\src\terrain\Grid.cpp.obj -c "C:\My Work\Programming\C++\Projects\ARIA\src\terrain\Grid.cpp"
 
 CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.i: cmake_force
@@ -119,6 +134,7 @@ CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.s: cmake_force
 # Object files for target ARIA
 ARIA_OBJECTS = \
 "CMakeFiles/ARIA.dir/main.cpp.obj" \
+"CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj" \
 "CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj" \
 "CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj"
 
@@ -126,13 +142,14 @@ ARIA_OBJECTS = \
 ARIA_EXTERNAL_OBJECTS =
 
 ARIA.exe: CMakeFiles/ARIA.dir/main.cpp.obj
+ARIA.exe: CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj
 ARIA.exe: CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj
 ARIA.exe: CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj
 ARIA.exe: CMakeFiles/ARIA.dir/build.make
 ARIA.exe: CMakeFiles/ARIA.dir/linkLibs.rsp
 ARIA.exe: CMakeFiles/ARIA.dir/objects1.rsp
 ARIA.exe: CMakeFiles/ARIA.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Linking CXX executable ARIA.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX executable ARIA.exe"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\ARIA.dir\link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

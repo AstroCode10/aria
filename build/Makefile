@@ -152,6 +152,30 @@ main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/main.cpp.s
 .PHONY : main.cpp.s
 
+src/navigation/AStar.obj: src/navigation/AStar.cpp.obj
+.PHONY : src/navigation/AStar.obj
+
+# target to build an object file
+src/navigation/AStar.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj
+.PHONY : src/navigation/AStar.cpp.obj
+
+src/navigation/AStar.i: src/navigation/AStar.cpp.i
+.PHONY : src/navigation/AStar.i
+
+# target to preprocess a source file
+src/navigation/AStar.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.i
+.PHONY : src/navigation/AStar.cpp.i
+
+src/navigation/AStar.s: src/navigation/AStar.cpp.s
+.PHONY : src/navigation/AStar.s
+
+# target to generate assembly for a file
+src/navigation/AStar.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.s
+.PHONY : src/navigation/AStar.cpp.s
+
 src/terrain/Graph.obj: src/terrain/Graph.cpp.obj
 .PHONY : src/terrain/Graph.obj
 
@@ -212,6 +236,9 @@ help:
 	@echo ... main.obj
 	@echo ... main.i
 	@echo ... main.s
+	@echo ... src/navigation/AStar.obj
+	@echo ... src/navigation/AStar.i
+	@echo ... src/navigation/AStar.s
 	@echo ... src/terrain/Graph.obj
 	@echo ... src/terrain/Graph.i
 	@echo ... src/terrain/Graph.s

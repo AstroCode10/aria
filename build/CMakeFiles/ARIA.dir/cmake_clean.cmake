@@ -4,6 +4,8 @@ file(REMOVE_RECURSE
   "ARIA.pdb"
   "CMakeFiles/ARIA.dir/main.cpp.obj"
   "CMakeFiles/ARIA.dir/main.cpp.obj.d"
+  "CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj"
+  "CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj.d"
   "CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj"
   "CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj.d"
   "CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj"

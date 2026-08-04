@@ -176,6 +176,54 @@ src/navigation/AStar.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.s
 .PHONY : src/navigation/AStar.cpp.s
 
+src/sensors/IMUSensor.obj: src/sensors/IMUSensor.cpp.obj
+.PHONY : src/sensors/IMUSensor.obj
+
+# target to build an object file
+src/sensors/IMUSensor.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/sensors/IMUSensor.cpp.obj
+.PHONY : src/sensors/IMUSensor.cpp.obj
+
+src/sensors/IMUSensor.i: src/sensors/IMUSensor.cpp.i
+.PHONY : src/sensors/IMUSensor.i
+
+# target to preprocess a source file
+src/sensors/IMUSensor.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/sensors/IMUSensor.cpp.i
+.PHONY : src/sensors/IMUSensor.cpp.i
+
+src/sensors/IMUSensor.s: src/sensors/IMUSensor.cpp.s
+.PHONY : src/sensors/IMUSensor.s
+
+# target to generate assembly for a file
+src/sensors/IMUSensor.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/sensors/IMUSensor.cpp.s
+.PHONY : src/sensors/IMUSensor.cpp.s
+
+src/sensors/Sensor.obj: src/sensors/Sensor.cpp.obj
+.PHONY : src/sensors/Sensor.obj
+
+# target to build an object file
+src/sensors/Sensor.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/sensors/Sensor.cpp.obj
+.PHONY : src/sensors/Sensor.cpp.obj
+
+src/sensors/Sensor.i: src/sensors/Sensor.cpp.i
+.PHONY : src/sensors/Sensor.i
+
+# target to preprocess a source file
+src/sensors/Sensor.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/sensors/Sensor.cpp.i
+.PHONY : src/sensors/Sensor.cpp.i
+
+src/sensors/Sensor.s: src/sensors/Sensor.cpp.s
+.PHONY : src/sensors/Sensor.s
+
+# target to generate assembly for a file
+src/sensors/Sensor.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/sensors/Sensor.cpp.s
+.PHONY : src/sensors/Sensor.cpp.s
+
 src/terrain/Graph.obj: src/terrain/Graph.cpp.obj
 .PHONY : src/terrain/Graph.obj
 
@@ -239,6 +287,12 @@ help:
 	@echo ... src/navigation/AStar.obj
 	@echo ... src/navigation/AStar.i
 	@echo ... src/navigation/AStar.s
+	@echo ... src/sensors/IMUSensor.obj
+	@echo ... src/sensors/IMUSensor.i
+	@echo ... src/sensors/IMUSensor.s
+	@echo ... src/sensors/Sensor.obj
+	@echo ... src/sensors/Sensor.i
+	@echo ... src/sensors/Sensor.s
 	@echo ... src/terrain/Graph.obj
 	@echo ... src/terrain/Graph.i
 	@echo ... src/terrain/Graph.s

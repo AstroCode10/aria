@@ -10,6 +10,8 @@ set(CMAKE_DEPENDS_LANGUAGES
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "C:/My Work/Programming/C++/Projects/ARIA/main.cpp" "CMakeFiles/ARIA.dir/main.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/main.cpp.obj.d"
   "C:/My Work/Programming/C++/Projects/ARIA/src/navigation/AStar.cpp" "CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj.d"
+  "C:/My Work/Programming/C++/Projects/ARIA/src/sensors/IMUSensor.cpp" "CMakeFiles/ARIA.dir/src/sensors/IMUSensor.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/sensors/IMUSensor.cpp.obj.d"
+  "C:/My Work/Programming/C++/Projects/ARIA/src/sensors/Sensor.cpp" "CMakeFiles/ARIA.dir/src/sensors/Sensor.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/sensors/Sensor.cpp.obj.d"
   "C:/My Work/Programming/C++/Projects/ARIA/src/terrain/Graph.cpp" "CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj.d"
   "C:/My Work/Programming/C++/Projects/ARIA/src/terrain/Grid.cpp" "CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj.d"
   )

@@ -14,7 +14,6 @@ struct Vector3 {
 struct IMUData {
     Vector3 accel; // m/s^2
     Vector3 gyro; // rad/s
-    Vector3 magnet; // uT
 };
 
 // SpectrometerData structure to hold wavelength and intensity data

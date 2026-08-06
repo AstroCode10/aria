@@ -3,7 +3,7 @@
 #include "sensors/Sensor.hpp"
 #include <iostream>
 
-Sensor::Sensor(const std::string& type_, const std::string& id_, bool status_) : type_(type_), id_(id_), status_(status_) {}
+Sensor::Sensor(const std::string& type, const std::string& id, bool status) : type_(type), id_(id), status_(status) {}
 
 // Getter for type
 const std::string& Sensor::get_type() const {

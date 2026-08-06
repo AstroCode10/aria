@@ -3,8 +3,8 @@
 #include "sensors/IMUSensor.hpp"
 #include <chrono>
 
-IMUSensor::IMUSensor(const std::string& id, bool status = true) :
-    Sensor("IMU", id, status), rng_(std::random_device{}()), accel_noise_(0.0, 0.005), gyro_noise_(0.0, 0.005){}
+IMUSensor::IMUSensor(const std::string& id) :
+    Sensor("IMU", id), rng_(std::random_device{}()), accel_noise_(0.0, 0.005), gyro_noise_(0.0, 0.005){}
 
 const SensorMeasurement IMUSensor::read_data() const {
     SensorMeasurement measurement;

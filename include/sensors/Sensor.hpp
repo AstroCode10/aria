@@ -11,7 +11,7 @@ class Sensor {
         bool status_; // true if the sensor is active, false otherwise
     
     public:
-        Sensor(const std::string& type_, const std::string& id_, bool status = true);
+        Sensor(const std::string& type, const std::string& id, bool status = true);
 
         // Pure virtual function to read sensor data
         virtual const SensorMeasurement read_data() const = 0; 

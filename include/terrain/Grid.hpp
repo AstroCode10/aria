@@ -25,4 +25,5 @@ class Grid {
         size_t get_width() const;
         size_t get_height() const;
         double get_elev(const size_t& r, const size_t& c) const;
+        bool is_hazard(const size_t& r, const size_t& c) const;
 };

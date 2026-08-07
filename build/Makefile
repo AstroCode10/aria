@@ -176,6 +176,30 @@ src/navigation/AStar.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.s
 .PHONY : src/navigation/AStar.cpp.s
 
+src/sensors/DistanceSensor.obj: src/sensors/DistanceSensor.cpp.obj
+.PHONY : src/sensors/DistanceSensor.obj
+
+# target to build an object file
+src/sensors/DistanceSensor.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/sensors/DistanceSensor.cpp.obj
+.PHONY : src/sensors/DistanceSensor.cpp.obj
+
+src/sensors/DistanceSensor.i: src/sensors/DistanceSensor.cpp.i
+.PHONY : src/sensors/DistanceSensor.i
+
+# target to preprocess a source file
+src/sensors/DistanceSensor.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/sensors/DistanceSensor.cpp.i
+.PHONY : src/sensors/DistanceSensor.cpp.i
+
+src/sensors/DistanceSensor.s: src/sensors/DistanceSensor.cpp.s
+.PHONY : src/sensors/DistanceSensor.s
+
+# target to generate assembly for a file
+src/sensors/DistanceSensor.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/sensors/DistanceSensor.cpp.s
+.PHONY : src/sensors/DistanceSensor.cpp.s
+
 src/sensors/IMUSensor.obj: src/sensors/IMUSensor.cpp.obj
 .PHONY : src/sensors/IMUSensor.obj
 
@@ -223,6 +247,30 @@ src/sensors/Sensor.s: src/sensors/Sensor.cpp.s
 src/sensors/Sensor.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/sensors/Sensor.cpp.s
 .PHONY : src/sensors/Sensor.cpp.s
+
+src/sensors/SpectrometerSensor.obj: src/sensors/SpectrometerSensor.cpp.obj
+.PHONY : src/sensors/SpectrometerSensor.obj
+
+# target to build an object file
+src/sensors/SpectrometerSensor.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/sensors/SpectrometerSensor.cpp.obj
+.PHONY : src/sensors/SpectrometerSensor.cpp.obj
+
+src/sensors/SpectrometerSensor.i: src/sensors/SpectrometerSensor.cpp.i
+.PHONY : src/sensors/SpectrometerSensor.i
+
+# target to preprocess a source file
+src/sensors/SpectrometerSensor.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/sensors/SpectrometerSensor.cpp.i
+.PHONY : src/sensors/SpectrometerSensor.cpp.i
+
+src/sensors/SpectrometerSensor.s: src/sensors/SpectrometerSensor.cpp.s
+.PHONY : src/sensors/SpectrometerSensor.s
+
+# target to generate assembly for a file
+src/sensors/SpectrometerSensor.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/sensors/SpectrometerSensor.cpp.s
+.PHONY : src/sensors/SpectrometerSensor.cpp.s
 
 src/terrain/Graph.obj: src/terrain/Graph.cpp.obj
 .PHONY : src/terrain/Graph.obj
@@ -287,12 +335,18 @@ help:
 	@echo ... src/navigation/AStar.obj
 	@echo ... src/navigation/AStar.i
 	@echo ... src/navigation/AStar.s
+	@echo ... src/sensors/DistanceSensor.obj
+	@echo ... src/sensors/DistanceSensor.i
+	@echo ... src/sensors/DistanceSensor.s
 	@echo ... src/sensors/IMUSensor.obj
 	@echo ... src/sensors/IMUSensor.i
 	@echo ... src/sensors/IMUSensor.s
 	@echo ... src/sensors/Sensor.obj
 	@echo ... src/sensors/Sensor.i
 	@echo ... src/sensors/Sensor.s
+	@echo ... src/sensors/SpectrometerSensor.obj
+	@echo ... src/sensors/SpectrometerSensor.i
+	@echo ... src/sensors/SpectrometerSensor.s
 	@echo ... src/terrain/Graph.obj
 	@echo ... src/terrain/Graph.i
 	@echo ... src/terrain/Graph.s

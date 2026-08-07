@@ -2,6 +2,7 @@
 
 #include "sensors/SpectrometerSensor.hpp"
 #include <cmath>
+#include <algorithm>
 #include <chrono>
 
 SpectrometerSensor::SpectrometerSensor(const std::string& id) :

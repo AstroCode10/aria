@@ -13,6 +13,12 @@
 },
 {
   "directory": "C:/My Work/Programming/C++/Projects/ARIA/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe  @CMakeFiles/ARIA.dir/includes_CXX.rsp -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles\\ARIA.dir\\src\\sensors\\DistanceSensor.cpp.obj -c \"C:\\My Work\\Programming\\C++\\Projects\\ARIA\\src\\sensors\\DistanceSensor.cpp\"",
+  "file": "C:/My Work/Programming/C++/Projects/ARIA/src/sensors/DistanceSensor.cpp",
+  "output": "CMakeFiles/ARIA.dir/src/sensors/DistanceSensor.cpp.obj"
+},
+{
+  "directory": "C:/My Work/Programming/C++/Projects/ARIA/build",
   "command": "C:\\msys64\\ucrt64\\bin\\g++.exe  @CMakeFiles/ARIA.dir/includes_CXX.rsp -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles\\ARIA.dir\\src\\sensors\\IMUSensor.cpp.obj -c \"C:\\My Work\\Programming\\C++\\Projects\\ARIA\\src\\sensors\\IMUSensor.cpp\"",
   "file": "C:/My Work/Programming/C++/Projects/ARIA/src/sensors/IMUSensor.cpp",
   "output": "CMakeFiles/ARIA.dir/src/sensors/IMUSensor.cpp.obj"
@@ -22,6 +28,12 @@
   "command": "C:\\msys64\\ucrt64\\bin\\g++.exe  @CMakeFiles/ARIA.dir/includes_CXX.rsp -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles\\ARIA.dir\\src\\sensors\\Sensor.cpp.obj -c \"C:\\My Work\\Programming\\C++\\Projects\\ARIA\\src\\sensors\\Sensor.cpp\"",
   "file": "C:/My Work/Programming/C++/Projects/ARIA/src/sensors/Sensor.cpp",
   "output": "CMakeFiles/ARIA.dir/src/sensors/Sensor.cpp.obj"
+},
+{
+  "directory": "C:/My Work/Programming/C++/Projects/ARIA/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe  @CMakeFiles/ARIA.dir/includes_CXX.rsp -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles\\ARIA.dir\\src\\sensors\\SpectrometerSensor.cpp.obj -c \"C:\\My Work\\Programming\\C++\\Projects\\ARIA\\src\\sensors\\SpectrometerSensor.cpp\"",
+  "file": "C:/My Work/Programming/C++/Projects/ARIA/src/sensors/SpectrometerSensor.cpp",
+  "output": "CMakeFiles/ARIA.dir/src/sensors/SpectrometerSensor.cpp.obj"
 },
 {
   "directory": "C:/My Work/Programming/C++/Projects/ARIA/build",

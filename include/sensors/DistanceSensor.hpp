@@ -1,21 +1,39 @@
 // DistanceSensor.hpp
 
 #pragma once
-#include "Sensor.hpp"
+
+#include "sensors/Sensor.hpp"
+#include "terrain/Grid.hpp"
 #include <random>
 
 class DistanceSensor : public Sensor {
-    private:
-        double distance_; // Distance measurement in meters
-        std::mt19937 rng_;
-        std::normal_distribution<double> timing_noise_;
+private:
+    // Non-owning pointer to the global grid map
+    const Grid* world_grid_{nullptr}; 
 
-    public:
-        DistanceSensor(const std::string& id);
+    double curr_x_{0.0};
+    double curr_y_{0.0};
+    double curr_yaw_{0.0};
 
-        // Override the read_data function to return distance measurement
-        const SensorMeasurement read_data() const override;
+    // Marked mutable so RNG state can mutate inside const read_data()
+    mutable std::mt19937 rng_;
+    mutable std::normal_distribution<double> timing_noise_;
 
-        // Getter for distance
-        double get_distance() const;
+    // Simulates Time-of-Flight (ToF) clock jitter
+    double sim_tof_jitter(double true_dist) const;
+
+    // Raymarching algorithm
+    double cast_ray(double grid_x, double grid_y, double yaw, const Grid& grid) const;
+
+public:
+    explicit DistanceSensor(const std::string& id);
+
+    // Binds the sensor to the physical world map
+    void map_world(const Grid* grid);
+
+    // Updates physical pose
+    void update_pos(double x, double y, double yaw);
+
+    // Polymorphic sensor read override
+    const SensorMeasurement read_data() const override;
 };

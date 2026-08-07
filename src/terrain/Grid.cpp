@@ -44,3 +44,8 @@ size_t Grid::get_width() const {
  double Grid::get_elev(const size_t& r, const size_t& c) const {
     return grid_[r][c];
 }
+
+// Getter to check if a specific cell is a hazard
+bool Grid::is_hazard(const size_t& r, const size_t& c) const {
+    return grid_[r][c] == std::numeric_limits<double>::infinity();
+}

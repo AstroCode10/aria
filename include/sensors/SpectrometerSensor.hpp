@@ -8,8 +8,8 @@
 class SpectrometerSensor : public Sensor {
     private:
         MaterialType current_material_{MaterialType::REGOLITH_DUST};
-        std::mt19937 rng_;
-        std::normal_distribution<double> thermal_noise_;
+        mutable std::mt19937 rng_;
+        mutable std::normal_distribution<double> thermal_noise_;
 
         // Helper method to compute Gaussian spectral peak intensity
         double gaussian_peak(double lambda, double center, double amplitude, double width) const;

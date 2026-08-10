@@ -176,6 +176,30 @@ src/navigation/AStar.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.s
 .PHONY : src/navigation/AStar.cpp.s
 
+src/sensors/CameraSensor.obj: src/sensors/CameraSensor.cpp.obj
+.PHONY : src/sensors/CameraSensor.obj
+
+# target to build an object file
+src/sensors/CameraSensor.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/sensors/CameraSensor.cpp.obj
+.PHONY : src/sensors/CameraSensor.cpp.obj
+
+src/sensors/CameraSensor.i: src/sensors/CameraSensor.cpp.i
+.PHONY : src/sensors/CameraSensor.i
+
+# target to preprocess a source file
+src/sensors/CameraSensor.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/sensors/CameraSensor.cpp.i
+.PHONY : src/sensors/CameraSensor.cpp.i
+
+src/sensors/CameraSensor.s: src/sensors/CameraSensor.cpp.s
+.PHONY : src/sensors/CameraSensor.s
+
+# target to generate assembly for a file
+src/sensors/CameraSensor.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/sensors/CameraSensor.cpp.s
+.PHONY : src/sensors/CameraSensor.cpp.s
+
 src/sensors/DistanceSensor.obj: src/sensors/DistanceSensor.cpp.obj
 .PHONY : src/sensors/DistanceSensor.obj
 
@@ -335,6 +359,9 @@ help:
 	@echo ... src/navigation/AStar.obj
 	@echo ... src/navigation/AStar.i
 	@echo ... src/navigation/AStar.s
+	@echo ... src/sensors/CameraSensor.obj
+	@echo ... src/sensors/CameraSensor.i
+	@echo ... src/sensors/CameraSensor.s
 	@echo ... src/sensors/DistanceSensor.obj
 	@echo ... src/sensors/DistanceSensor.i
 	@echo ... src/sensors/DistanceSensor.s

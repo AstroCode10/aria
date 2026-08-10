@@ -6,9 +6,9 @@
 
 class IMUSensor : public Sensor {
     private:
-        std::mt19937 rng_;
-        std::normal_distribution<double> accel_noise_;
-        std::normal_distribution<double> gyro_noise_;
+        mutable std::mt19937 rng_;
+        mutable std::normal_distribution<double> accel_noise_;
+        mutable std::normal_distribution<double> gyro_noise_;
         
         double pitch_;
         double roll_;

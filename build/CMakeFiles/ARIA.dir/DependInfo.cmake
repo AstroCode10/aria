@@ -10,6 +10,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "C:/My Work/Programming/C++/Projects/ARIA/main.cpp" "CMakeFiles/ARIA.dir/main.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/main.cpp.obj.d"
   "C:/My Work/Programming/C++/Projects/ARIA/src/navigation/AStar.cpp" "CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj.d"
+  "C:/My Work/Programming/C++/Projects/ARIA/src/sensors/CameraSensor.cpp" "CMakeFiles/ARIA.dir/src/sensors/CameraSensor.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/sensors/CameraSensor.cpp.obj.d"
   "C:/My Work/Programming/C++/Projects/ARIA/src/sensors/DistanceSensor.cpp" "CMakeFiles/ARIA.dir/src/sensors/DistanceSensor.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/sensors/DistanceSensor.cpp.obj.d"
   "C:/My Work/Programming/C++/Projects/ARIA/src/sensors/IMUSensor.cpp" "CMakeFiles/ARIA.dir/src/sensors/IMUSensor.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/sensors/IMUSensor.cpp.obj.d"
   "C:/My Work/Programming/C++/Projects/ARIA/src/sensors/Sensor.cpp" "CMakeFiles/ARIA.dir/src/sensors/Sensor.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/sensors/Sensor.cpp.obj.d"

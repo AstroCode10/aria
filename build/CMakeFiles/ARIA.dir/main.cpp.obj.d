@@ -195,6 +195,16 @@ CMakeFiles/ARIA.dir/main.cpp.obj: \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/node_handle.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/erase_if.h \
  C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/navigation/AStar.hpp \
+ C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/sensors/SensorData.hpp \
+ C:/msys64/ucrt64/include/c++/15.2.0/variant \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/monostate.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/parse_numbers.h \
+ C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/sensors/IMUSensor.hpp \
+ C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/sensors/Sensor.hpp \
+ C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/sensors/CameraSensor.hpp \
+ C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/sensors/DistanceSensor.hpp \
+ C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/sensors/SpectrometerSensor.hpp \
+ C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/materials/MaterialType.hpp \
  C:/msys64/ucrt64/include/c++/15.2.0/iomanip \
  C:/msys64/ucrt64/include/c++/15.2.0/locale \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/locale_facets_nonio.h \

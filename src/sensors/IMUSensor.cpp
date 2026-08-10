@@ -25,10 +25,13 @@ const SensorMeasurement IMUSensor::read_data() const {
     double gy = gyro_noise_(rng_);
     double gz = yaw_rate + gyro_noise_(rng_);
 
-    IMUData imu_data {
+    IMUData data {
         .accel = {ax, ay, az},
         .gyro = {gx, gy, gz},
     };
+
+    measurement.data = data;
+    measurement.valid = true;
 
     return measurement;
 }

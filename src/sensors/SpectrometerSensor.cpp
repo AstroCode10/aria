@@ -6,9 +6,7 @@
 #include <chrono>
 
 SpectrometerSensor::SpectrometerSensor(const std::string& id) :
-      Sensor("Spectrometer", id),
-      rng_(std::random_device{}()), 
-      thermal_noise_(0.0, 0.15) {}
+      Sensor("Spectrometer", id), rng_(std::random_device{}()), thermal_noise_(0.0, 0.15) {}
 
 double SpectrometerSensor::gaussian_peak(double lambda, double center, double amplitude, double width) const {
     return amplitude * std::exp(-0.5 * std::pow((lambda - center) / width, 2));

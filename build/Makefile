@@ -152,6 +152,30 @@ main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/main.cpp.s
 .PHONY : main.cpp.s
 
+src/faults/FaultInjector.obj: src/faults/FaultInjector.cpp.obj
+.PHONY : src/faults/FaultInjector.obj
+
+# target to build an object file
+src/faults/FaultInjector.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/faults/FaultInjector.cpp.obj
+.PHONY : src/faults/FaultInjector.cpp.obj
+
+src/faults/FaultInjector.i: src/faults/FaultInjector.cpp.i
+.PHONY : src/faults/FaultInjector.i
+
+# target to preprocess a source file
+src/faults/FaultInjector.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/faults/FaultInjector.cpp.i
+.PHONY : src/faults/FaultInjector.cpp.i
+
+src/faults/FaultInjector.s: src/faults/FaultInjector.cpp.s
+.PHONY : src/faults/FaultInjector.s
+
+# target to generate assembly for a file
+src/faults/FaultInjector.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/faults/FaultInjector.cpp.s
+.PHONY : src/faults/FaultInjector.cpp.s
+
 src/navigation/AStar.obj: src/navigation/AStar.cpp.obj
 .PHONY : src/navigation/AStar.obj
 
@@ -356,6 +380,9 @@ help:
 	@echo ... main.obj
 	@echo ... main.i
 	@echo ... main.s
+	@echo ... src/faults/FaultInjector.obj
+	@echo ... src/faults/FaultInjector.i
+	@echo ... src/faults/FaultInjector.s
 	@echo ... src/navigation/AStar.obj
 	@echo ... src/navigation/AStar.i
 	@echo ... src/navigation/AStar.s

@@ -2,6 +2,7 @@
 
 #include "terrain/Graph.hpp"
 #include "terrain/Grid.hpp"
+#include <cmath>
 #include <vector>
 #include <unordered_map>
 
@@ -77,8 +78,8 @@ double Graph::cal_cost(
 
     double dist = std::sqrt(std::pow(r - new_r, 2) + std::pow(c - new_c, 2)); // Calculating Euclidean distance
 
-    // Weighting = Euclidean Distance + 0.2 * max(0, Elevation_target - Elevation_source)
-    double cost = dist + SLOPE_PENALTY_WEIGHT * std::max(0.0, t_elev - f_elev);
+    // Weighting = Euclidean Distance + (0.2 * (|Elevation_target - Elevation_source|) / Euclidean Distance)
+    double cost = dist + (SLOPE_PENALTY_WEIGHT * (std::abs(t_elev - f_elev)) / dist);
 
     return cost;
 }

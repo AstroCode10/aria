@@ -18,12 +18,14 @@ class Grid {
         // Constructor
         Grid(const size_t width, const size_t height);
         
-        // Function to generate the grid with random elevation and hazard status
-        void generate();
+        
+        void generate(); // Function to generate the grid with random elevation and hazard status
+        void set_hazard(const size_t row, const size_t col); // Function to create a hazard in a specific cell
+        void set_elev(const size_t row, const size_t col, const int new_elev);
 
         // Getters to acceess grid width, height, and elevation at a specific cell
         size_t get_width() const;
         size_t get_height() const;
-        double get_elev(const size_t& r, const size_t& c) const;
-        bool is_hazard(const size_t& r, const size_t& c) const;
+        double get_elev(const size_t row, const size_t cpl) const;
+        bool is_hazard(const size_t row, const size_t col) const;
 };

@@ -6,7 +6,8 @@
 #include <chrono>
 
 CameraSensor::CameraSensor(const std::string& id, int pixel_res, double stereo_error_coeff, double fov) 
-    : Sensor("NavCam", id), pixel_res_(pixel_res), stereo_error_coeff_(stereo_error_coeff), fov_(fov) {}
+    : Sensor("NavCam", id),  rng_(std::random_device{}()), pixel_res_(pixel_res), 
+      stereo_error_coeff_(stereo_error_coeff), fov_(fov) {}
 
 void CameraSensor::map_world(const Grid* grid) {
     world_grid_ = grid; // Safe non-owning assignment

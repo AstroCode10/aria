@@ -4,6 +4,8 @@ file(REMOVE_RECURSE
   "ARIA.pdb"
   "CMakeFiles/ARIA.dir/main.cpp.obj"
   "CMakeFiles/ARIA.dir/main.cpp.obj.d"
+  "CMakeFiles/ARIA.dir/src/faults/FaultInjector.cpp.obj"
+  "CMakeFiles/ARIA.dir/src/faults/FaultInjector.cpp.obj.d"
   "CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj"
   "CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj.d"
   "CMakeFiles/ARIA.dir/src/sensors/CameraSensor.cpp.obj"

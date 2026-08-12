@@ -1,10 +1,9 @@
 // main.cpp
 
-// main.cpp
-
 #include "terrain/Grid.hpp"
 #include "terrain/Graph.hpp"
 #include "navigation/AStar.hpp"
+#include "faults/FaultInjector.hpp" // Integrated FaultInjector
 
 // Include all sensor headers
 #include "sensors/SensorData.hpp"
@@ -25,32 +24,56 @@ int main() {
     std::cout << "        ARIA Navigation Test Run          \n";
     std::cout << "==========================================\n\n";
 
-    // 1. Generate Terrain Grid
-    std::cout << "[1/4] Generating " << WIDTH << "x" << HEIGHT << " procedural grid...\n";
+    // 1. Generate Terrain Grid & Fault Injector
+    std::cout << "[1/5] Generating " << WIDTH << "x" << HEIGHT << " procedural grid...\n";
     Grid grid(WIDTH, HEIGHT);
     grid.generate();
+    FaultInjector injector(&grid);
 
-    // 2. Build Directed Physics Graph
-    std::cout << "[2/4] Converting grid to directed physics graph...\n";
+    // 2. Build Initial Directed Physics Graph
+    std::cout << "[2/5] Converting grid to directed physics graph...\n";
     Graph graph = Graph::grid_to_graph(grid);
 
     size_t start_node = 0;
     size_t goal_node = (HEIGHT * WIDTH) - 1;
 
-    // 3. Execute A* Pathfinding
-    std::cout << "[3/4] Running A* path planning...\n";
+    // 3. Initial A* Pathfinding
+    std::cout << "[3/5] Running initial A* path planning...\n";
     Result result = a_star(graph, start_node, goal_node, WIDTH);
 
     if (result.path.empty()) {
         std::cout << "Pathfinding Failed: Goal unreachable.\n";
     } else {
-        std::cout << "Path Successfully Found! (Steps: " << result.path.size() - 1 << ")\n";
+        std::cout << "Initial Path Found! (Steps: " << result.path.size() - 1 << ")\n";
     }
 
     // ==========================================
-    // 4. SENSOR DIAGNOSTICS TEST SUITE
+    // 4. DYNAMIC FAULT INJECTION & RE-PLANNING
     // ==========================================
-    std::cout << "\n[4/4] Running Sensor Diagnostics...\n";
+    std::cout << "\n[4/5] Injecting Dynamic Fault (Meteor Impact)...\n";
+    std::cout << "------------------------------------------\n";
+    
+    // Trigger a meteor crash near the center of the grid (radius = 2)
+    injector.trigger_meteor_crash(4, 4, 2);
+
+    // Re-build physics graph with newly deformed terrain elevations
+    std::cout << "\nRebuilding physics graph from modified terrain...\n";
+    graph = Graph::grid_to_graph(grid);
+
+    // Execute re-planning loop
+    std::cout << "Re-running A* pathfinder around crash site...\n";
+    Result new_result = a_star(graph, start_node, goal_node, WIDTH);
+
+    if (new_result.path.empty()) {
+        std::cout << "Re-planning Failed: Crater completely blocked all traversable routes!\n";
+    } else {
+        std::cout << "New Path Calculated! (Updated Steps: " << new_result.path.size() - 1 << ")\n";
+    }
+
+    // ==========================================
+    // 5. SENSOR DIAGNOSTICS TEST SUITE
+    // ==========================================
+    std::cout << "\n[5/5] Running Sensor Diagnostics...\n";
     std::cout << "------------------------------------------\n";
 
     // Initialize Sensors
@@ -59,7 +82,7 @@ int main() {
     DistanceSensor lidar("LIDAR-01");
     SpectrometerSensor spec("SPEC-01");
 
-    // Mount sensors to grid and set initial rover state
+    // Mount sensors to updated grid
     navcam.map_world(&grid);
     lidar.map_world(&grid);
     
@@ -71,12 +94,10 @@ int main() {
 
     // --- TEST IMU ---
     SensorMeasurement imu_meas = imu.read_data();
-    // Change data.accel[2] and data.gyro[2] to .z
-    // Change data.accel[2] and data.gyro[2] to .z
     if (imu_meas.valid) {
         auto data = std::get<IMUData>(imu_meas.data);
         std::cout << "[IMU] Accel Z: " << std::fixed << std::setprecision(4) 
-                << data.accel.z << " m/s^2 | Gyro Z: " << data.gyro.z << " rad/s\n";
+                  << data.accel.z << " m/s^2 | Gyro Z: " << data.gyro.z << " rad/s\n";
     }
 
     // --- TEST LiDAR ---
@@ -92,7 +113,6 @@ int main() {
         auto data = std::get<CameraData>(cam_meas.data);
         std::cout << "[NavCam] 1D Depth Map (Raw Pixels):\n[ ";
         for (uint8_t pixel : data.raw_pixels) {
-            // Print as integer (0-255) instead of ASCII char
             std::cout << static_cast<int>(pixel) << " "; 
         }
         std::cout << "]\n";
@@ -104,7 +124,6 @@ int main() {
         auto data = std::get<SpectrometerData>(spec_meas.data);
         std::cout << "[Spectrometer] Spectral Sweep Complete. Peak detected at: ";
         
-        // Find wavelength with highest intensity
         double max_intensity = -1.0;
         double peak_wavelength = 0.0;
         for (size_t i = 0; i < data.wavelengths.size(); ++i) {

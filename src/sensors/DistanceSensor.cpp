@@ -7,9 +7,7 @@
 #include <algorithm>
 
 DistanceSensor::DistanceSensor(const std::string& id)
-    : Sensor("LiDAR", id),
-      rng_(std::random_device{}()), 
-      timing_noise_(0.0, 1e-10) {} // 100 picoseconds noise (~1.5 cm distance error)
+    : Sensor("LiDAR", id), rng_(std::random_device{}()), timing_noise_(0.0, 1e-10) {}
 
 void DistanceSensor::map_world(const Grid* grid) {
     world_grid_ = grid; // Safe non-owning assignment

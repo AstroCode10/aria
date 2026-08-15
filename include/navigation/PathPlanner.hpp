@@ -1,0 +1,26 @@
+// PathPlanner.hpp
+
+#pragma once
+#include "terrain/Graph.hpp"
+#include "terrain/Grid.hpp"
+#include "AStar.hpp"
+#include <optional>
+
+class PathPlanner {
+    private:
+        Graph* graph_ptr_;
+        Grid* grid_ptr_;
+        size_t start_node_;
+        size_t goal_node_;
+
+        std::optional<Result> curr_res_;
+        bool is_valid_path_;
+        
+        bool is_new_path_better_(Result& new_res);
+    
+    public:
+        PathPlanner(Graph* graph_ptr, Grid* grid_ptr, size_t start, size_t goal);
+
+        std::optional<size_t> get_next_step(const Grid& grid);
+        void plan_path();
+};

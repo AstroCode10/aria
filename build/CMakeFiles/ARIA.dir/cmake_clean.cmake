@@ -8,6 +8,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/ARIA.dir/src/faults/FaultInjector.cpp.obj.d"
   "CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj"
   "CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj.d"
+  "CMakeFiles/ARIA.dir/src/navigation/PathPlanner.cpp.obj"
+  "CMakeFiles/ARIA.dir/src/navigation/PathPlanner.cpp.obj.d"
   "CMakeFiles/ARIA.dir/src/sensors/CameraSensor.cpp.obj"
   "CMakeFiles/ARIA.dir/src/sensors/CameraSensor.cpp.obj.d"
   "CMakeFiles/ARIA.dir/src/sensors/DistanceSensor.cpp.obj"

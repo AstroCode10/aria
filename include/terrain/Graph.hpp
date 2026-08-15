@@ -5,6 +5,7 @@
 #include <iostream>
 #include <unordered_map>
 #include <vector>
+#include <numbers>
 
 struct Edge {
     size_t to;
@@ -14,6 +15,8 @@ struct Edge {
 class Graph {
     private:
         static constexpr double SLOPE_PENALTY_WEIGHT = 2.0;
+        static constexpr double PI = std::numbers::pi;
+        static constexpr double MAX_SLOPE_DEG = 25;
 
         // Adjacency list representation of the graph
         std::unordered_map<size_t, std::vector<Edge>> adj_list_;

@@ -1,0 +1,29 @@
+# Build output
+build/
+*.o
+*.out
+*.exe
+*.a
+*.so
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+
+# Generated telemetry logs (except a sample)
+logs/
+!logs/sample_mission.log
+
+# IDE / editor config
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# macOS junk
+.DS_Store
+
+# Windows junk
+Thumbs.db

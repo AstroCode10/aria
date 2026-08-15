@@ -19,18 +19,19 @@ Graph Graph::grid_to_graph(const Grid& grid) {
     const int height = static_cast<int>(grid.get_height());
     const int width = static_cast<int>(grid.get_width());
 
-    for (int row = 0; row < height; ++row) {
-        for (int col = 0; col < width; ++col) {
+    for (int row = 0; row < height; row++) {
+        for (int col = 0; col < width; col++) {
             
             // Skip hazard source cells (walls can't start paths)
-            if (grid.get_elev(static_cast<size_t>(row), static_cast<size_t>(col)) == std::numeric_limits<double>::infinity()) {
+            if (grid.is_hazard(row, col)) {
                 continue;
             }
 
             size_t node_id = static_cast<size_t>(row * width + col);
+            double curr_z = grid.get_elev(row, col);
 
-            for (int r = -1; r <= 1; ++r) {
-                for (int c = -1; c <= 1; ++c) {
+            for (int r = -1; r <= 1; r++) {
+                for (int c = -1; c <= 1; c++) {
                     if (r == 0 && c == 0) continue;
 
                     int new_row = row + r;
@@ -42,22 +43,29 @@ Graph Graph::grid_to_graph(const Grid& grid) {
                     }
 
                     // Skip hazard target cells (walls can't end paths)
-                    if (grid.get_elev(static_cast<size_t>(new_row), static_cast<size_t>(new_col)) == std::numeric_limits<double>::infinity()) {
+                    if (grid.is_hazard(new_row, new_col)) {
                         continue;
                     }
 
-                    size_t new_node_id = static_cast<size_t>(new_row * width + new_col);
+                    double neighbour_z = grid.get_elev(new_row, new_col);
+                    double delta_z = std::abs(neighbour_z - curr_z);
+                    double horizontal_dist = (r != 0 && c != 0) ? std::sqrt(2) : 1.0;
+                    double slop_deg = std::atan2(delta_z, horizontal_dist) * 180/PI;
 
-                    double cost = cal_cost(
-                        static_cast<size_t>(row),
-                        static_cast<size_t>(col),
-                        static_cast<size_t>(new_row),
-                        static_cast<size_t>(new_col),
-                        grid.get_elev(static_cast<size_t>(row), static_cast<size_t>(col)),
-                        grid.get_elev(static_cast<size_t>(new_row), static_cast<size_t>(new_col))
-                    );
+                    if (slop_deg <= MAX_SLOPE_DEG) {
+                        size_t new_node_id = static_cast<size_t>(new_row * width + new_col);
 
-                    graph.add_edge(node_id, new_node_id, cost);
+                        double cost = cal_cost(
+                            static_cast<size_t>(row),
+                            static_cast<size_t>(col),
+                            static_cast<size_t>(new_row),
+                            static_cast<size_t>(new_col),
+                            grid.get_elev(static_cast<size_t>(row), static_cast<size_t>(col)),
+                            grid.get_elev(static_cast<size_t>(new_row), static_cast<size_t>(new_col))
+                        );
+
+                        graph.add_edge(node_id, new_node_id, cost);
+                    }
                 }
             }
         }

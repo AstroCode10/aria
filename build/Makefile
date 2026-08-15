@@ -200,6 +200,30 @@ src/navigation/AStar.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.s
 .PHONY : src/navigation/AStar.cpp.s
 
+src/navigation/PathPlanner.obj: src/navigation/PathPlanner.cpp.obj
+.PHONY : src/navigation/PathPlanner.obj
+
+# target to build an object file
+src/navigation/PathPlanner.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/navigation/PathPlanner.cpp.obj
+.PHONY : src/navigation/PathPlanner.cpp.obj
+
+src/navigation/PathPlanner.i: src/navigation/PathPlanner.cpp.i
+.PHONY : src/navigation/PathPlanner.i
+
+# target to preprocess a source file
+src/navigation/PathPlanner.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/navigation/PathPlanner.cpp.i
+.PHONY : src/navigation/PathPlanner.cpp.i
+
+src/navigation/PathPlanner.s: src/navigation/PathPlanner.cpp.s
+.PHONY : src/navigation/PathPlanner.s
+
+# target to generate assembly for a file
+src/navigation/PathPlanner.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/navigation/PathPlanner.cpp.s
+.PHONY : src/navigation/PathPlanner.cpp.s
+
 src/sensors/CameraSensor.obj: src/sensors/CameraSensor.cpp.obj
 .PHONY : src/sensors/CameraSensor.obj
 
@@ -386,6 +410,9 @@ help:
 	@echo ... src/navigation/AStar.obj
 	@echo ... src/navigation/AStar.i
 	@echo ... src/navigation/AStar.s
+	@echo ... src/navigation/PathPlanner.obj
+	@echo ... src/navigation/PathPlanner.i
+	@echo ... src/navigation/PathPlanner.s
 	@echo ... src/sensors/CameraSensor.obj
 	@echo ... src/sensors/CameraSensor.i
 	@echo ... src/sensors/CameraSensor.s

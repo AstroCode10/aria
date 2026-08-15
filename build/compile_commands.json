@@ -19,6 +19,12 @@
 },
 {
   "directory": "C:/My Work/Programming/C++/Projects/ARIA/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe  @CMakeFiles/ARIA.dir/includes_CXX.rsp -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles\\ARIA.dir\\src\\navigation\\PathPlanner.cpp.obj -c \"C:\\My Work\\Programming\\C++\\Projects\\ARIA\\src\\navigation\\PathPlanner.cpp\"",
+  "file": "C:/My Work/Programming/C++/Projects/ARIA/src/navigation/PathPlanner.cpp",
+  "output": "CMakeFiles/ARIA.dir/src/navigation/PathPlanner.cpp.obj"
+},
+{
+  "directory": "C:/My Work/Programming/C++/Projects/ARIA/build",
   "command": "C:\\msys64\\ucrt64\\bin\\g++.exe  @CMakeFiles/ARIA.dir/includes_CXX.rsp -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles\\ARIA.dir\\src\\sensors\\CameraSensor.cpp.obj -c \"C:\\My Work\\Programming\\C++\\Projects\\ARIA\\src\\sensors\\CameraSensor.cpp\"",
   "file": "C:/My Work/Programming/C++/Projects/ARIA/src/sensors/CameraSensor.cpp",
   "output": "CMakeFiles/ARIA.dir/src/sensors/CameraSensor.cpp.obj"

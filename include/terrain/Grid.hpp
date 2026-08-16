@@ -20,8 +20,9 @@ class Grid {
         
         
         void generate(); // Function to generate the grid with random elevation and hazard status
+        void clear_hazard(const size_t row, const size_t col); // Function to remove hazard from a specific cell
         void set_hazard(const size_t row, const size_t col); // Function to create a hazard in a specific cell
-        void set_elev(const size_t row, const size_t col, const int new_elev);
+        void set_elev(const size_t row, const size_t col, const double new_elev);
 
         // Getters to acceess grid width, height, and elevation at a specific cell
         size_t get_width() const;

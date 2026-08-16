@@ -152,6 +152,30 @@ main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/main.cpp.s
 .PHONY : main.cpp.s
 
+src/concurrency/SensorBuffer.obj: src/concurrency/SensorBuffer.cpp.obj
+.PHONY : src/concurrency/SensorBuffer.obj
+
+# target to build an object file
+src/concurrency/SensorBuffer.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/concurrency/SensorBuffer.cpp.obj
+.PHONY : src/concurrency/SensorBuffer.cpp.obj
+
+src/concurrency/SensorBuffer.i: src/concurrency/SensorBuffer.cpp.i
+.PHONY : src/concurrency/SensorBuffer.i
+
+# target to preprocess a source file
+src/concurrency/SensorBuffer.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/concurrency/SensorBuffer.cpp.i
+.PHONY : src/concurrency/SensorBuffer.cpp.i
+
+src/concurrency/SensorBuffer.s: src/concurrency/SensorBuffer.cpp.s
+.PHONY : src/concurrency/SensorBuffer.s
+
+# target to generate assembly for a file
+src/concurrency/SensorBuffer.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/concurrency/SensorBuffer.cpp.s
+.PHONY : src/concurrency/SensorBuffer.cpp.s
+
 src/faults/FaultInjector.obj: src/faults/FaultInjector.cpp.obj
 .PHONY : src/faults/FaultInjector.obj
 
@@ -404,6 +428,9 @@ help:
 	@echo ... main.obj
 	@echo ... main.i
 	@echo ... main.s
+	@echo ... src/concurrency/SensorBuffer.obj
+	@echo ... src/concurrency/SensorBuffer.i
+	@echo ... src/concurrency/SensorBuffer.s
 	@echo ... src/faults/FaultInjector.obj
 	@echo ... src/faults/FaultInjector.i
 	@echo ... src/faults/FaultInjector.s

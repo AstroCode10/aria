@@ -4,6 +4,7 @@
 #include "terrain/Graph.hpp"
 #include "navigation/PathPlanner.hpp"
 #include "faults/FaultInjector.hpp"
+#include "concurrency/SensorBuffer.hpp"
 
 // Include all sensor headers
 #include "sensors/SensorData.hpp"
@@ -17,8 +18,8 @@
 #include <variant>
 
 int main() {
-    constexpr size_t WIDTH = 100;
-    constexpr size_t HEIGHT = 100;
+    constexpr size_t WIDTH = 10;
+    constexpr size_t HEIGHT = 10;
 
     std::cout << "==========================================\n";
     std::cout << "        ARIA Navigation Test Run          \n";
@@ -28,6 +29,16 @@ int main() {
     std::cout << "[1/4] Generating " << WIDTH << "x" << HEIGHT << " procedural grid...\n";
     Grid grid(WIDTH, HEIGHT);
     grid.generate();
+
+    // Clear start and goal nodes to ensure safe initial pathing
+    grid.set_elev(0, 0, 0.0);
+    for (size_t r = 0; r < 3; ++r) {
+        for (size_t c = 0; c < 3; ++c) {
+            grid.set_elev(r, c, 0.0);
+        }
+    }
+    grid.set_elev(HEIGHT - 1, WIDTH - 1, 0.0);
+
     FaultInjector injector(&grid);
 
     // 2. Build Initial Physics Graph
@@ -37,10 +48,14 @@ int main() {
     size_t start_node = 0;
     size_t goal_node = (HEIGHT * WIDTH) - 1;
 
-    // 3. Instantiate PathPlanner Brain
-    std::cout << "[3/4] Initializing PathPlanner...\n";
+    // 3. Instantiate PathPlanner Brain & Sensor Buffer
+    std::cout << "[3/4] Initializing PathPlanner & Sensor Telemetry Buffer...\n";
     PathPlanner planner(&graph, &grid, start_node, goal_node);
     planner.plan_path();
+
+    // Create IMU sensor and a small buffer (capacity 5) to test eviction easily
+    IMUSensor imu("IMU-01");
+    SensorBuffer imu_buffer(5);
 
     // ==========================================
     // 4. STEP-BY-STEP SIMULATION & RE-PLANNING
@@ -52,7 +67,7 @@ int main() {
     bool mission_complete = false;
 
     while (!mission_complete) {
-        // Attempt to fetch and consume the next safe step
+        // Fetch and consume the next safe step
         std::optional<size_t> next_node = planner.get_next_step(grid);
 
         // --- CASE 1: Step is blocked or invalid ---
@@ -60,7 +75,6 @@ int main() {
             std::cout << "  [STATUS] Path invalid or blocked. Requesting replan...\n";
             planner.plan_path();
 
-            // Retry fetching step after replanning
             next_node = planner.get_next_step(grid);
             if (!next_node.has_value()) {
                 std::cout << "  [CRITICAL] Mission Failed: No traversable routes remaining!\n";
@@ -68,11 +82,15 @@ int main() {
             }
         }
 
-        // --- CASE 2: Step is valid -> Take step ---
+        // --- CASE 2: Step is valid -> Take step & record telemetry ---
         step_count++;
         std::cout << "  Step " << std::setw(2) << step_count 
                   << " | Rover moved to Node " << std::setw(2) << *next_node 
                   << " (" << (*next_node / WIDTH) << ", " << (*next_node % WIDTH) << ")\n";
+
+        // Stream real-time telemetry into SensorBuffer during motion
+        SensorMeasurement imu_meas = imu.read_data();
+        imu_buffer.push(imu_meas);
 
         // Check Goal Condition
         if (*next_node == goal_node) {
@@ -82,19 +100,13 @@ int main() {
         }
 
         // --- DYNAMIC FAULT INJECTION SIMULATION ---
-        // Inject a meteor crash midway through the mission (e.g., at Step 3)
         if (step_count == 3) {
             std::cout << "\n------------------------------------------\n";
             std::cout << " [EVENT] DYNAMIC FAULT: Meteor Impact at (4,4)!\n";
             std::cout << "------------------------------------------\n";
             
-            // Deform grid geometry
             injector.trigger_meteor_crash(4, 4, 2);
-
-            // Rebuild physical graph from updated terrain elevations
             graph = Graph::grid_to_graph(grid);
-
-            // Trigger path planner to evaluate new environment
             planner.plan_path();
             std::cout << "------------------------------------------\n\n";
         }
@@ -106,7 +118,6 @@ int main() {
     std::cout << "\nRunning Final Sensor Diagnostics...\n";
     std::cout << "------------------------------------------\n";
 
-    IMUSensor imu("IMU-01");
     DistanceSensor lidar("LIDAR-01");
     lidar.map_world(&grid);
     lidar.update_pos(0.0, 0.0, 0.0);
@@ -123,6 +134,38 @@ int main() {
         auto data = std::get<DistanceData>(lidar_meas.data);
         std::cout << "[LiDAR] Forward Obstacle Distance: " << data.distance << " m\n";
     }
+
+    // ==========================================
+    // 6. SENSORBUFFER VERIFICATION TESTS
+    // ==========================================
+    std::cout << "\nRunning SensorBuffer Unit Verification...\n";
+    std::cout << "------------------------------------------\n";
+
+    // Test 1: Capacity and Size Check
+    std::cout << "[Test 1] Buffer Size: " << imu_buffer.size() 
+              << " / Capacity: " << imu_buffer.capacity() << "\n";
+
+    // Test 2: get_latest()
+    std::optional<SensorMeasurement> latest = imu_buffer.get_latest();
+    if (latest.has_value()) {
+        auto data = std::get<IMUData>(latest->data);
+        std::cout << "[Test 2] get_latest() Accel Z: " << data.accel.z << " m/s^2 (Timestamp: " 
+                  << latest->timestamp << " ms)\n";
+    }
+
+    // Test 3: get_n_most_recent()
+    auto recent_readings = imu_buffer.get_n_most_recent(3);
+    std::cout << "[Test 3] Fetched " << recent_readings.size() << " recent entries:\n";
+    for (size_t i = 0; i < recent_readings.size(); ++i) {
+        auto data = std::get<IMUData>(recent_readings[i].data);
+        std::cout << "         Entry [" << i << "] Timestamp: " << recent_readings[i].timestamp 
+                  << " ms | Accel Z: " << data.accel.z << " m/s^2\n";
+    }
+
+    // Test 4: clear()
+    imu_buffer.clear();
+    std::cout << "[Test 4] After clear() -> empty(): " << (imu_buffer.empty() ? "true" : "false") 
+              << " | size(): " << imu_buffer.size() << "\n";
 
     std::cout << "==========================================\n";
     return 0;

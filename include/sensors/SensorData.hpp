@@ -33,6 +33,7 @@ struct CameraData {
 // DistanceData structure to hold distance measurements
 struct DistanceData {
     double distance{0.0}; // meters
+    double variance{0.0};
 };
 
 // SensorData variant to hold any type of sensor data, but only one type at a time

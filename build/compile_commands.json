@@ -7,6 +7,12 @@
 },
 {
   "directory": "C:/My Work/Programming/C++/Projects/ARIA/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe  @CMakeFiles/ARIA.dir/includes_CXX.rsp -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles\\ARIA.dir\\src\\concurrency\\FusionWorker.cpp.obj -c \"C:\\My Work\\Programming\\C++\\Projects\\ARIA\\src\\concurrency\\FusionWorker.cpp\"",
+  "file": "C:/My Work/Programming/C++/Projects/ARIA/src/concurrency/FusionWorker.cpp",
+  "output": "CMakeFiles/ARIA.dir/src/concurrency/FusionWorker.cpp.obj"
+},
+{
+  "directory": "C:/My Work/Programming/C++/Projects/ARIA/build",
   "command": "C:\\msys64\\ucrt64\\bin\\g++.exe  @CMakeFiles/ARIA.dir/includes_CXX.rsp -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles\\ARIA.dir\\src\\concurrency\\SensorBuffer.cpp.obj -c \"C:\\My Work\\Programming\\C++\\Projects\\ARIA\\src\\concurrency\\SensorBuffer.cpp\"",
   "file": "C:/My Work/Programming/C++/Projects/ARIA/src/concurrency/SensorBuffer.cpp",
   "output": "CMakeFiles/ARIA.dir/src/concurrency/SensorBuffer.cpp.obj"

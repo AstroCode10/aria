@@ -7,7 +7,7 @@
 #include <algorithm>
 
 DistanceSensor::DistanceSensor(const std::string& id)
-    : Sensor("LiDAR", id), rng_(std::random_device{}()), timing_noise_(0.0, 1e-10) {}
+    : Sensor("LiDAR", id), rng_(std::random_device{}()), sigma_t_{1e-10}, timing_noise_(0.0, sigma_t_) {}
 
 void DistanceSensor::map_world(const Grid* grid) {
     world_grid_ = grid; // Safe non-owning assignment
@@ -20,7 +20,6 @@ void DistanceSensor::update_pos(double x, double y, double yaw) {
 }
 
 double DistanceSensor::tof_jitter(double true_dist) const {
-    constexpr double C = 299792458.0; // Speed of light (m/s)
     double time_of_flight = (2.0 * true_dist) / C; 
     double jittered_time = time_of_flight + timing_noise_(rng_);
     
@@ -54,6 +53,10 @@ double DistanceSensor::cast_ray(double grid_x, double grid_y, double yaw) const 
     return MAX_DIST_; // No obstacle detected within max range
 }
 
+void DistanceSensor::cal_var() {
+    var_ = std::pow(sigma_t_ * C / 2, 2);
+}
+
 const SensorMeasurement DistanceSensor::read_data() const {
     SensorMeasurement measurement;
     
@@ -70,6 +73,7 @@ const SensorMeasurement DistanceSensor::read_data() const {
 
     DistanceData data;
     data.distance = cast_ray(curr_x_, curr_y_, curr_yaw_);
+    data.variance = var_;
 
     measurement.data = data;
     measurement.valid = true;

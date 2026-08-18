@@ -9,6 +9,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "C:/My Work/Programming/C++/Projects/ARIA/main.cpp" "CMakeFiles/ARIA.dir/main.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/main.cpp.obj.d"
+  "C:/My Work/Programming/C++/Projects/ARIA/src/concurrency/FusionWorker.cpp" "CMakeFiles/ARIA.dir/src/concurrency/FusionWorker.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/concurrency/FusionWorker.cpp.obj.d"
   "C:/My Work/Programming/C++/Projects/ARIA/src/concurrency/SensorBuffer.cpp" "CMakeFiles/ARIA.dir/src/concurrency/SensorBuffer.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/concurrency/SensorBuffer.cpp.obj.d"
   "C:/My Work/Programming/C++/Projects/ARIA/src/faults/FaultInjector.cpp" "CMakeFiles/ARIA.dir/src/faults/FaultInjector.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/faults/FaultInjector.cpp.obj.d"
   "C:/My Work/Programming/C++/Projects/ARIA/src/navigation/AStar.cpp" "CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj.d"

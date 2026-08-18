@@ -152,6 +152,30 @@ main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/main.cpp.s
 .PHONY : main.cpp.s
 
+src/concurrency/FusionWorker.obj: src/concurrency/FusionWorker.cpp.obj
+.PHONY : src/concurrency/FusionWorker.obj
+
+# target to build an object file
+src/concurrency/FusionWorker.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/concurrency/FusionWorker.cpp.obj
+.PHONY : src/concurrency/FusionWorker.cpp.obj
+
+src/concurrency/FusionWorker.i: src/concurrency/FusionWorker.cpp.i
+.PHONY : src/concurrency/FusionWorker.i
+
+# target to preprocess a source file
+src/concurrency/FusionWorker.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/concurrency/FusionWorker.cpp.i
+.PHONY : src/concurrency/FusionWorker.cpp.i
+
+src/concurrency/FusionWorker.s: src/concurrency/FusionWorker.cpp.s
+.PHONY : src/concurrency/FusionWorker.s
+
+# target to generate assembly for a file
+src/concurrency/FusionWorker.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/concurrency/FusionWorker.cpp.s
+.PHONY : src/concurrency/FusionWorker.cpp.s
+
 src/concurrency/SensorBuffer.obj: src/concurrency/SensorBuffer.cpp.obj
 .PHONY : src/concurrency/SensorBuffer.obj
 
@@ -428,6 +452,9 @@ help:
 	@echo ... main.obj
 	@echo ... main.i
 	@echo ... main.s
+	@echo ... src/concurrency/FusionWorker.obj
+	@echo ... src/concurrency/FusionWorker.i
+	@echo ... src/concurrency/FusionWorker.s
 	@echo ... src/concurrency/SensorBuffer.obj
 	@echo ... src/concurrency/SensorBuffer.i
 	@echo ... src/concurrency/SensorBuffer.s

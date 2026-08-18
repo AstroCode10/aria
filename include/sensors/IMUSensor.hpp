@@ -1,8 +1,8 @@
 // IMUSensor.hpp
 
-#include "Sensor.hpp"
 #pragma once
 #include <random>
+#include "Sensor.hpp"
 
 class IMUSensor : public Sensor {
     private:
@@ -15,7 +15,6 @@ class IMUSensor : public Sensor {
         double yaw_rate;
     
     public:
-        static constexpr double MARS_GRAVITY = 3.71; // Mars gravity in m/s^2
         explicit IMUSensor(const std::string& id);
 
         // Override the read_data function to provide IMU-specific data

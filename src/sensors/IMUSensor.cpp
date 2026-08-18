@@ -1,6 +1,7 @@
 // IMUSensor.cpp
 
 #include "sensors/IMUSensor.hpp"
+#include "constants/Constants.hpp"
 #include <chrono>
 
 IMUSensor::IMUSensor(const std::string& id) :
@@ -16,9 +17,10 @@ const SensorMeasurement IMUSensor::read_data() const {
 
     // Calculate gravity vector based on rover pitch angle + sensor noise
     // Gravity shifts between X and Z axes as the rover tilts
-    double ax = MARS_GRAVITY * std::sin(pitch_) + accel_noise_(rng_);
-    double ay = -MARS_GRAVITY * std::sin(roll_) * std::cos(pitch_) + accel_noise_(rng_);
-    double az = -MARS_GRAVITY * std::cos(pitch_) + accel_noise_(rng_);
+
+    double ax = Constants::MARS_GRAVITY * std::sin(pitch_) + accel_noise_(rng_);
+    double ay = -Constants::MARS_GRAVITY * std::sin(roll_) * std::cos(pitch_) + accel_noise_(rng_);
+    double az = -Constants::MARS_GRAVITY * std::cos(pitch_) + accel_noise_(rng_);
 
     // Gyroscope reads angular velocity (turning speed + noise)
     double gx = gyro_noise_(rng_);

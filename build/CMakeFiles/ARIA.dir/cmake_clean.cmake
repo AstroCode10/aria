@@ -4,6 +4,8 @@ file(REMOVE_RECURSE
   "ARIA.pdb"
   "CMakeFiles/ARIA.dir/main.cpp.obj"
   "CMakeFiles/ARIA.dir/main.cpp.obj.d"
+  "CMakeFiles/ARIA.dir/src/concurrency/FusionWorker.cpp.obj"
+  "CMakeFiles/ARIA.dir/src/concurrency/FusionWorker.cpp.obj.d"
   "CMakeFiles/ARIA.dir/src/concurrency/SensorBuffer.cpp.obj"
   "CMakeFiles/ARIA.dir/src/concurrency/SensorBuffer.cpp.obj.d"
   "CMakeFiles/ARIA.dir/src/faults/FaultInjector.cpp.obj"

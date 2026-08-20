@@ -27,13 +27,14 @@ struct CameraData {
     int width{0};
     int height{0};
     int channels{0}; // e.g., 3 for RGB, 1 for grayscale
+    double variance{0.0}; // Measurement variance
     std::vector<uint8_t> raw_pixels; // raw image data
 };
 
 // DistanceData structure to hold distance measurements
 struct DistanceData {
-    double distance{0.0}; // meters
-    double variance{0.0};
+    double distance{0.0}; // Meters
+    double variance{0.0}; // Distance measurement variance
 };
 
 // SensorData variant to hold any type of sensor data, but only one type at a time

@@ -14,8 +14,7 @@ class CameraSensor : public Sensor {
         double curr_x_{0.0};
         double curr_y_{0.0};
         double curr_yaw_{0.0};
-
-        constexpr static double MAX_RANGE_{15.0}; // 15 meters max reach
+        mutable double var_{0.0};
 
         // Marked mutable so RNG state can mutate inside const read_data()
         mutable std::mt19937 rng_;

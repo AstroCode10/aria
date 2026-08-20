@@ -3,6 +3,7 @@
 #pragma once
 #include "SensorBuffer.hpp"
 #include <cstdint>
+#include <mutex>
 
 struct RoverState {
     double x{0.0}, y{0.0}, z{0.0};            // Position in world space (meters)
@@ -13,17 +14,22 @@ struct RoverState {
 
 class FusionWorker {
     private:
-        SensorBuffer imu_buffer_;
-        SensorBuffer dist_buffer_;
-        SensorBuffer cam_buffer_;
+        const SensorBuffer& imu_buffer_;
+        const SensorBuffer& dist_buffer_;
+        const SensorBuffer& cam_buffer_;
+
+        double P_z_;
+        double Q_z_;
+
         RoverState state_;
+        mutable std::mutex mutex_;
 
         void predict_(double dt);
         void correct_dist_(const SensorMeasurement& meas);
         void correct_cam_(const SensorMeasurement& meas);
 
     public:
-        FusionWorker(const SensorBuffer& imu_buffer, const SensorBuffer& dist_buffer, const SensorBuffer& cam_buffer);
+        explicit FusionWorker(const SensorBuffer& imu_buffer, const SensorBuffer& dist_buffer, const SensorBuffer& cam_buffer);
         
         void update(uint64_t curr_timestamp); // Single public driver method to process telemetry up to current_timestamp
         [[nodiscard]] RoverState get_state() const; /* [[nodiscard]] throws a compiler error if return value is unassigned

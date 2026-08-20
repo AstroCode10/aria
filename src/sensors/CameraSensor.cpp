@@ -1,6 +1,7 @@
 // CameraSensor.cpp
 
 #include "sensors/CameraSensor.hpp"
+#include "constants/Constants.hpp"
 #include <cmath>
 #include <algorithm>
 #include <chrono>
@@ -21,6 +22,7 @@ void CameraSensor::update_pos(double x, double y, double yaw) {
 
 double CameraSensor::noisy_dist(double true_dist) const {
     double std_dev = stereo_error_coeff_ * std::pow(true_dist, 2);
+    var_ = std::pow(std_dev, 2);
     double noisy_dist = true_dist + distance_noise_(rng_) * std_dev;
 
     return std::max(0.0, noisy_dist);
@@ -30,7 +32,7 @@ double CameraSensor::cast_ray(double grid_x, double grid_y, double yaw) const {
     double step_size = 0.10; // 10 cm ray step resolution
     double curr_dist = 0.0; 
 
-    while (curr_dist < MAX_RANGE_) {
+    while (curr_dist < Constants::MAX_RANGE) {
         double x = grid_x + curr_dist * std::cos(yaw);
         double y = grid_y + curr_dist * std::sin(yaw);
 
@@ -50,7 +52,7 @@ double CameraSensor::cast_ray(double grid_x, double grid_y, double yaw) const {
         curr_dist += step_size;
     }
 
-    return MAX_RANGE_; // No obstacle detected within max range
+    return Constants::MAX_RANGE; // No obstacle detected within max range
 }
 
 const SensorMeasurement CameraSensor::read_data() const {
@@ -80,12 +82,13 @@ const SensorMeasurement CameraSensor::read_data() const {
         double curr_angle = start_angle + (col * angle_step);
         double depth = cast_ray(curr_x_, curr_y_, curr_angle);
         
-        double normalized = std::min(1.0, depth / MAX_RANGE_);
+        double normalized = std::min(1.0, depth / Constants::MAX_RANGE);
         uint8_t pixel_byte = static_cast<uint8_t>(normalized * 255.0);
 
         data.raw_pixels.push_back(pixel_byte);
     }
 
+    data.variance = var_;
     measurement.data = data;
     measurement.valid = true;
 

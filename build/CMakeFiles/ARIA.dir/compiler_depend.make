@@ -8,6 +8,8 @@ CMakeFiles/ARIA.dir/main.cpp.obj: C:/My\ Work/Programming/C++/Projects/ARIA/main
   C:/My\ Work/Programming/C++/Projects/ARIA/include/materials/MaterialType.hpp \
   C:/My\ Work/Programming/C++/Projects/ARIA/include/navigation/AStar.hpp \
   C:/My\ Work/Programming/C++/Projects/ARIA/include/navigation/PathPlanner.hpp \
+  C:/My\ Work/Programming/C++/Projects/ARIA/include/power/Subsystems.hpp \
+  C:/My\ Work/Programming/C++/Projects/ARIA/include/rover/BatteryModel.hpp \
   C:/My\ Work/Programming/C++/Projects/ARIA/include/sensors/CameraSensor.hpp \
   C:/My\ Work/Programming/C++/Projects/ARIA/include/sensors/DistanceSensor.hpp \
   C:/My\ Work/Programming/C++/Projects/ARIA/include/sensors/IMUSensor.hpp \
@@ -1155,6 +1157,75 @@ CMakeFiles/ARIA.dir/src/navigation/PathPlanner.cpp.obj: C:/My\ Work/Programming/
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/stdint.h \
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/syslimits.h \
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/xmmintrin.h
+
+CMakeFiles/ARIA.dir/src/rover/BatteryModel.cpp.obj: C:/My\ Work/Programming/C++/Projects/ARIA/src/rover/BatteryModel.cpp \
+  C:/My\ Work/Programming/C++/Projects/ARIA/include/rover/BatteryModel.hpp \
+  C:/msys64/ucrt64/include/_mingw.h \
+  C:/msys64/ucrt64/include/_mingw_mac.h \
+  C:/msys64/ucrt64/include/_mingw_secapi.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/algorithm \
+  C:/msys64/ucrt64/include/c++/15.2.0/bit \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/algorithmfwd.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/concept_check.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/cpp_type_traits.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/exception.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/exception_defines.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/functexcept.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/invoke.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/iterator_concepts.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/max_size_type.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/move.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/predefined_ops.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/ptr_traits.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/ranges_algo.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/ranges_algobase.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/ranges_base.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/ranges_cmp.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/ranges_util.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/std_abs.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_algo.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_algobase.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_construct.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_heap.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_iterator.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_iterator_base_funcs.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_iterator_base_types.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_pair.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_tempbuf.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/uniform_int_dist.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/utility.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/bits/version.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/compare \
+  C:/msys64/ucrt64/include/c++/15.2.0/concepts \
+  C:/msys64/ucrt64/include/c++/15.2.0/cstdlib \
+  C:/msys64/ucrt64/include/c++/15.2.0/debug/assertions.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/debug/debug.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/ext/numeric_traits.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/ext/type_traits.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/initializer_list \
+  C:/msys64/ucrt64/include/c++/15.2.0/new \
+  C:/msys64/ucrt64/include/c++/15.2.0/numbers \
+  C:/msys64/ucrt64/include/c++/15.2.0/pstl/execution_defs.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/pstl/glue_algorithm_defs.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/pstl/pstl_config.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/stdlib.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/type_traits \
+  C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/c++config.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/cpu_defines.h \
+  C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/os_defines.h \
+  C:/msys64/ucrt64/include/corecrt.h \
+  C:/msys64/ucrt64/include/corecrt_wstdlib.h \
+  C:/msys64/ucrt64/include/crtdefs.h \
+  C:/msys64/ucrt64/include/errno.h \
+  C:/msys64/ucrt64/include/limits.h \
+  C:/msys64/ucrt64/include/malloc.h \
+  C:/msys64/ucrt64/include/sdks/_mingw_ddk.h \
+  C:/msys64/ucrt64/include/sec_api/stdlib_s.h \
+  C:/msys64/ucrt64/include/stdlib.h \
+  C:/msys64/ucrt64/include/vadefs.h \
+  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/limits.h \
+  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/mm_malloc.h \
+  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/syslimits.h
 
 CMakeFiles/ARIA.dir/src/sensors/CameraSensor.cpp.obj: C:/My\ Work/Programming/C++/Projects/ARIA/src/sensors/CameraSensor.cpp \
   C:/My\ Work/Programming/C++/Projects/ARIA/include/constants/Constants.hpp \
@@ -2720,13 +2791,9 @@ C:/msys64/ucrt64/include/c++/15.2.0/array:
 
 C:/My\ Work/Programming/C++/Projects/ARIA/src/sensors/CameraSensor.cpp:
 
-C:/msys64/ucrt64/include/c++/15.2.0/debug/debug.h:
+C:/My\ Work/Programming/C++/Projects/ARIA/src/rover/BatteryModel.cpp:
 
-C:/msys64/ucrt64/include/c++/15.2.0/debug/assertions.h:
-
-C:/msys64/ucrt64/include/c++/15.2.0/bits/locale_facets.h:
-
-C:/msys64/ucrt64/include/c++/15.2.0/system_error:
+C:/msys64/ucrt64/include/c++/15.2.0/unordered_set:
 
 C:/msys64/ucrt64/include/c++/15.2.0/ctime:
 
@@ -2741,6 +2808,12 @@ C:/msys64/ucrt64/include/c++/15.2.0/ios:
 C:/msys64/ucrt64/include/c++/15.2.0/cstdio:
 
 C:/msys64/ucrt64/include/c++/15.2.0/cstddef:
+
+C:/My\ Work/Programming/C++/Projects/ARIA/src/sensors/Sensor.cpp:
+
+C:/My\ Work/Programming/C++/Projects/ARIA/src/navigation/PathPlanner.cpp:
+
+C:/msys64/ucrt64/include/c++/15.2.0/bits/stringfwd.h:
 
 C:/msys64/ucrt64/include/c++/15.2.0/bits/deque.tcc:
 
@@ -2790,14 +2863,6 @@ C:/msys64/ucrt64/include/c++/15.2.0/bits/ranges_cmp.h:
 
 C:/msys64/ucrt64/include/c++/15.2.0/bits/enable_special_members.h:
 
-C:/msys64/ucrt64/include/c++/15.2.0/bits/ranges_base.h:
-
-C:/msys64/ucrt64/include/c++/15.2.0/cctype:
-
-C:/msys64/ucrt64/include/c++/15.2.0/tr1/legendre_function.tcc:
-
-C:/msys64/ucrt64/include/limits.h:
-
 C:/msys64/ucrt64/include/c++/15.2.0/bits/uniform_int_dist.h:
 
 C:/msys64/ucrt64/include/c++/15.2.0/bits/random.tcc:
@@ -2844,10 +2909,6 @@ C:/msys64/ucrt64/include/c++/15.2.0/bits/predefined_ops.h:
 
 C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_heap.h:
 
-C:/msys64/ucrt64/include/c++/15.2.0/bits/ptr_traits.h:
-
-C:/msys64/ucrt64/include/c++/15.2.0/bits/memory_resource.h:
-
 C:/msys64/ucrt64/include/c++/15.2.0/bits/unordered_map.h:
 
 C:/msys64/ucrt64/include/corecrt_wstdlib.h:
@@ -2855,6 +2916,16 @@ C:/msys64/ucrt64/include/corecrt_wstdlib.h:
 C:/msys64/ucrt64/include/c++/15.2.0/bits/exception.h:
 
 C:/msys64/ucrt64/include/c++/15.2.0/bits/localefwd.h:
+
+C:/msys64/ucrt64/include/c++/15.2.0/bits/locale_facets_nonio.h:
+
+C:/msys64/ucrt64/include/c++/15.2.0/cwchar:
+
+C:/msys64/ucrt64/include/c++/15.2.0/bits/codecvt.h:
+
+C:/My\ Work/Programming/C++/Projects/ARIA/include/concurrency/FusionWorker.hpp:
+
+C:/msys64/ucrt64/include/process.h:
 
 C:/msys64/ucrt64/include/c++/15.2.0/tuple:
 
@@ -2871,24 +2942,6 @@ C:/msys64/ucrt64/include/c++/15.2.0/bits/streambuf.tcc:
 C:/msys64/ucrt64/include/c++/15.2.0/string_view:
 
 C:/My\ Work/Programming/C++/Projects/ARIA/include/sensors/Sensor.hpp:
-
-C:/msys64/ucrt64/include/c++/15.2.0/bits/range_access.h:
-
-C:/msys64/ucrt64/include/c++/15.2.0/cwchar:
-
-C:/msys64/ucrt64/include/c++/15.2.0/bits/codecvt.h:
-
-C:/My\ Work/Programming/C++/Projects/ARIA/include/concurrency/FusionWorker.hpp:
-
-C:/msys64/ucrt64/include/c++/15.2.0/bits/locale_facets_nonio.h:
-
-C:/msys64/ucrt64/include/process.h:
-
-C:/My\ Work/Programming/C++/Projects/ARIA/include/navigation/PathPlanner.hpp:
-
-C:/msys64/ucrt64/include/c++/15.2.0/bits/basic_string.tcc:
-
-C:/msys64/ucrt64/include/c++/15.2.0/backward/binders.h:
 
 C:/My\ Work/Programming/C++/Projects/ARIA/include/terrain/Grid.hpp:
 
@@ -2918,6 +2971,18 @@ C:/msys64/ucrt64/include/c++/15.2.0/queue:
 
 C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_construct.h:
 
+C:/msys64/ucrt64/include/c++/15.2.0/bits/memory_resource.h:
+
+C:/msys64/ucrt64/include/c++/15.2.0/bits/ptr_traits.h:
+
+C:/msys64/ucrt64/include/c++/15.2.0/bits/ranges_base.h:
+
+C:/msys64/ucrt64/include/c++/15.2.0/cctype:
+
+C:/msys64/ucrt64/include/c++/15.2.0/tr1/legendre_function.tcc:
+
+C:/msys64/ucrt64/include/limits.h:
+
 C:/msys64/ucrt64/include/c++/15.2.0/bits/iterator_concepts.h:
 
 C:/My\ Work/Programming/C++/Projects/ARIA/src/sensors/DistanceSensor.cpp:
@@ -2937,6 +3002,14 @@ C:/msys64/ucrt64/include/c++/15.2.0/bits/exception_ptr.h:
 C:/msys64/ucrt64/include/c++/15.2.0/bits/chrono.h:
 
 C:/My\ Work/Programming/C++/Projects/ARIA/include/concurrency/SensorBuffer.hpp:
+
+C:/msys64/ucrt64/include/c++/15.2.0/bits/range_access.h:
+
+C:/My\ Work/Programming/C++/Projects/ARIA/include/navigation/PathPlanner.hpp:
+
+C:/msys64/ucrt64/include/c++/15.2.0/backward/binders.h:
+
+C:/msys64/ucrt64/include/c++/15.2.0/bits/basic_string.tcc:
 
 C:/My\ Work/Programming/C++/Projects/ARIA/include/navigation/AStar.hpp:
 
@@ -2976,7 +3049,11 @@ C:/msys64/ucrt64/include/c++/15.2.0/ext/alloc_traits.h:
 
 C:/msys64/ucrt64/include/corecrt_stdio_config.h:
 
+C:/My\ Work/Programming/C++/Projects/ARIA/include/materials/MaterialType.hpp:
+
 C:/msys64/ucrt64/include/_mingw.h:
+
+C:/My\ Work/Programming/C++/Projects/ARIA/include/rover/BatteryModel.hpp:
 
 C:/My\ Work/Programming/C++/Projects/ARIA/include/sensors/DistanceSensor.hpp:
 
@@ -2990,11 +3067,15 @@ C:/msys64/ucrt64/include/c++/15.2.0/cmath:
 
 C:/msys64/ucrt64/include/c++/15.2.0/bits/locale_facets.tcc:
 
-C:/My\ Work/Programming/C++/Projects/ARIA/include/materials/MaterialType.hpp:
-
 C:/msys64/ucrt64/include/c++/15.2.0/bits/cpp_type_traits.h:
 
 C:/msys64/ucrt64/include/c++/15.2.0/bits/ostream.h:
+
+C:/My\ Work/Programming/C++/Projects/ARIA/include/power/Subsystems.hpp:
+
+C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_uninitialized.h:
+
+C:/msys64/ucrt64/include/c++/15.2.0/bits/exception_defines.h:
 
 C:/msys64/ucrt64/include/c++/15.2.0/bits/cxxabi_forced.h:
 
@@ -3002,17 +3083,15 @@ C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/mm_malloc.h:
 
 C:/msys64/ucrt64/include/c++/15.2.0/bits/allocator.h:
 
-C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_uninitialized.h:
-
-C:/msys64/ucrt64/include/c++/15.2.0/bits/exception_defines.h:
-
 C:/msys64/ucrt64/include/_mingw_off_t.h:
 
 C:/msys64/ucrt64/include/c++/15.2.0/tr1/bessel_function.tcc:
 
-C:/msys64/ucrt64/include/c++/15.2.0/bits/functional_hash.h:
+C:/msys64/ucrt64/include/c++/15.2.0/debug/debug.h:
 
 C:/msys64/ucrt64/include/c++/15.2.0/bits/functexcept.h:
+
+C:/msys64/ucrt64/include/c++/15.2.0/bits/functional_hash.h:
 
 C:/msys64/ucrt64/include/c++/15.2.0/bits/hashtable_policy.h:
 
@@ -3027,6 +3106,12 @@ C:/msys64/ucrt64/include/c++/15.2.0/bits/istream.tcc:
 C:/msys64/ucrt64/include/c++/15.2.0/bits/basic_ios.h:
 
 C:/msys64/ucrt64/include/c++/15.2.0/bits/cxxabi_init_exception.h:
+
+C:/msys64/ucrt64/include/c++/15.2.0/bits/locale_facets.h:
+
+C:/msys64/ucrt64/include/c++/15.2.0/debug/assertions.h:
+
+C:/msys64/ucrt64/include/c++/15.2.0/system_error:
 
 C:/msys64/ucrt64/include/c++/15.2.0/bits/locale_classes.tcc:
 
@@ -3049,12 +3134,6 @@ C:/msys64/ucrt64/include/c++/15.2.0/bits/monostate.h:
 C:/msys64/ucrt64/include/c++/15.2.0/initializer_list:
 
 C:/msys64/ucrt64/include/c++/15.2.0/iomanip:
-
-C:/My\ Work/Programming/C++/Projects/ARIA/src/sensors/Sensor.cpp:
-
-C:/msys64/ucrt64/include/c++/15.2.0/bits/stringfwd.h:
-
-C:/My\ Work/Programming/C++/Projects/ARIA/src/navigation/PathPlanner.cpp:
 
 C:/msys64/ucrt64/include/c++/15.2.0/iosfwd:
 
@@ -3243,5 +3322,3 @@ C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_queue.h:
 C:/msys64/ucrt64/include/c++/15.2.0/bits/ostream_insert.h:
 
 C:/msys64/ucrt64/include/c++/15.2.0/bits/unordered_set.h:
-
-C:/msys64/ucrt64/include/c++/15.2.0/unordered_set:

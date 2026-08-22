@@ -9,6 +9,10 @@
 #include "concurrency/SensorBuffer.hpp"
 #include "concurrency/FusionWorker.hpp"
 
+// Include power subsystem
+#include "rover/BatteryModel.hpp"
+#include "power/Subsystems.hpp"
+
 // Include all sensor headers
 #include "sensors/SensorData.hpp"
 #include "sensors/IMUSensor.hpp"
@@ -55,9 +59,12 @@ int main() {
     PathPlanner planner(&graph, &grid, start_node, goal_node);
     planner.plan_path();
 
-    // 4. Instantiate Sensors, Sensor Buffers & FusionWorker
-    std::cout << "[4/5] Initializing Sensors, Category Buffers & FusionWorker...\n";
+    // 4. Instantiate Sensors, Sensor Buffers, FusionWorker & Power Subsystem
+    std::cout << "[4/5] Initializing Hardware, Buffers, Fusion & Power Subsystems...\n";
     
+    // Power subsystem (360,000 J capacity = 100 Wh, 90% transfer efficiency)
+    BatteryModel battery(360000.0, 360000.0, 0.90);
+
     // Dedicated buffers per sensor category
     SensorBuffer imu_buffer(10);
     SensorBuffer dist_buffer(10);
@@ -102,12 +109,31 @@ int main() {
 
         step_count++;
         current_sim_time += 100; // Advance simulation time by 100ms per step
+        constexpr double dt_seconds = 0.1; // 100ms = 0.1s
 
         double rx = static_cast<double>(*next_node % WIDTH);
         double ry = static_cast<double>(*next_node / WIDTH);
-        
+
+        // Determine active hardware subsystems during drive steps
+        Subsystem active_sys = Subsystem::Compute | Subsystem::IMU | 
+                               Subsystem::Lidar   | Subsystem::Camera | 
+                               Subsystem::Motors;
+
+        double current_draw_watts = calculate_active_power(active_sys);
+
+        // Update power subsystem state
+        battery.update(dt_seconds, current_draw_watts, 0.0);
+
         std::cout << "  Step " << std::setw(2) << step_count 
-                  << " | Rover at (" << rx << ", " << ry << ")\n" << std::flush;
+                  << " | Rover at (" << rx << ", " << ry << ")"
+                  << " | Draw: " << std::fixed << std::setprecision(1) << current_draw_watts << "W"
+                  << " | SoC: " << std::setprecision(4) << (battery.get_soc() * 100.0) << "%\n" << std::flush;
+
+        // Emergency low-power check
+        if (battery.is_depleted()) {
+            std::cout << "  [CRITICAL] Mission Aborted: Battery completely depleted!\n" << std::flush;
+            break;
+        }
 
         // Update sensor hardware positions
         dist_sensor.update_pos(rx, ry, 0.0);
@@ -189,6 +215,18 @@ int main() {
     std::cout << "[State] Orientation (Roll, Pitch, Yaw): (" 
               << final_state.roll << ", " << final_state.pitch << ", " << final_state.yaw << ") rad\n";
     std::cout << "[State] Last Updated Timestamp: " << final_state.timestamp << " ms\n";
+
+    // ==========================================
+    // 8. UNIT VERIFICATION: POWER SUBSYSTEM
+    // ==========================================
+    std::cout << "\n==========================================\n";
+    std::cout << "   RUNNING UNIT TEST: Power & Battery     \n";
+    std::cout << "==========================================\n";
+
+    std::cout << "[Power] Remaining Energy: " << battery.get_curr_energy() 
+              << " / " << battery.get_max_capacity() << " Joules\n";
+    std::cout << "[Power] Final State of Charge (SoC): " << (battery.get_soc() * 100.0) << "%\n";
+    std::cout << "[Power] Battery Depleted Check: " << (battery.is_depleted() ? "YES" : "NO") << "\n";
 
     std::cout << "\nAll test suites executed successfully.\n";
     std::cout << "==========================================\n";

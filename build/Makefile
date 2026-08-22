@@ -272,6 +272,54 @@ src/navigation/PathPlanner.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/navigation/PathPlanner.cpp.s
 .PHONY : src/navigation/PathPlanner.cpp.s
 
+src/power/Subsystems.obj: src/power/Subsystems.cpp.obj
+.PHONY : src/power/Subsystems.obj
+
+# target to build an object file
+src/power/Subsystems.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/power/Subsystems.cpp.obj
+.PHONY : src/power/Subsystems.cpp.obj
+
+src/power/Subsystems.i: src/power/Subsystems.cpp.i
+.PHONY : src/power/Subsystems.i
+
+# target to preprocess a source file
+src/power/Subsystems.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/power/Subsystems.cpp.i
+.PHONY : src/power/Subsystems.cpp.i
+
+src/power/Subsystems.s: src/power/Subsystems.cpp.s
+.PHONY : src/power/Subsystems.s
+
+# target to generate assembly for a file
+src/power/Subsystems.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/power/Subsystems.cpp.s
+.PHONY : src/power/Subsystems.cpp.s
+
+src/rover/BatteryModel.obj: src/rover/BatteryModel.cpp.obj
+.PHONY : src/rover/BatteryModel.obj
+
+# target to build an object file
+src/rover/BatteryModel.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/rover/BatteryModel.cpp.obj
+.PHONY : src/rover/BatteryModel.cpp.obj
+
+src/rover/BatteryModel.i: src/rover/BatteryModel.cpp.i
+.PHONY : src/rover/BatteryModel.i
+
+# target to preprocess a source file
+src/rover/BatteryModel.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/rover/BatteryModel.cpp.i
+.PHONY : src/rover/BatteryModel.cpp.i
+
+src/rover/BatteryModel.s: src/rover/BatteryModel.cpp.s
+.PHONY : src/rover/BatteryModel.s
+
+# target to generate assembly for a file
+src/rover/BatteryModel.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/rover/BatteryModel.cpp.s
+.PHONY : src/rover/BatteryModel.cpp.s
+
 src/sensors/CameraSensor.obj: src/sensors/CameraSensor.cpp.obj
 .PHONY : src/sensors/CameraSensor.obj
 
@@ -467,6 +515,12 @@ help:
 	@echo ... src/navigation/PathPlanner.obj
 	@echo ... src/navigation/PathPlanner.i
 	@echo ... src/navigation/PathPlanner.s
+	@echo ... src/power/Subsystems.obj
+	@echo ... src/power/Subsystems.i
+	@echo ... src/power/Subsystems.s
+	@echo ... src/rover/BatteryModel.obj
+	@echo ... src/rover/BatteryModel.i
+	@echo ... src/rover/BatteryModel.s
 	@echo ... src/sensors/CameraSensor.obj
 	@echo ... src/sensors/CameraSensor.i
 	@echo ... src/sensors/CameraSensor.s

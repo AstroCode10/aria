@@ -14,6 +14,8 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "C:/My Work/Programming/C++/Projects/ARIA/src/faults/FaultInjector.cpp" "CMakeFiles/ARIA.dir/src/faults/FaultInjector.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/faults/FaultInjector.cpp.obj.d"
   "C:/My Work/Programming/C++/Projects/ARIA/src/navigation/AStar.cpp" "CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj.d"
   "C:/My Work/Programming/C++/Projects/ARIA/src/navigation/PathPlanner.cpp" "CMakeFiles/ARIA.dir/src/navigation/PathPlanner.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/navigation/PathPlanner.cpp.obj.d"
+  "C:/My Work/Programming/C++/Projects/ARIA/src/power/Subsystems.cpp" "CMakeFiles/ARIA.dir/src/power/Subsystems.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/power/Subsystems.cpp.obj.d"
+  "C:/My Work/Programming/C++/Projects/ARIA/src/rover/BatteryModel.cpp" "CMakeFiles/ARIA.dir/src/rover/BatteryModel.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/rover/BatteryModel.cpp.obj.d"
   "C:/My Work/Programming/C++/Projects/ARIA/src/sensors/CameraSensor.cpp" "CMakeFiles/ARIA.dir/src/sensors/CameraSensor.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/sensors/CameraSensor.cpp.obj.d"
   "C:/My Work/Programming/C++/Projects/ARIA/src/sensors/DistanceSensor.cpp" "CMakeFiles/ARIA.dir/src/sensors/DistanceSensor.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/sensors/DistanceSensor.cpp.obj.d"
   "C:/My Work/Programming/C++/Projects/ARIA/src/sensors/IMUSensor.cpp" "CMakeFiles/ARIA.dir/src/sensors/IMUSensor.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/sensors/IMUSensor.cpp.obj.d"

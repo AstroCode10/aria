@@ -12,7 +12,7 @@ else()
 endif()
 
 include_directories(include)
-file(GLOB_RECURSE SOURCES "src/*cpp")
+file(GLOB_RECURSE SOURCES "src/*.cpp")
 add_executable(ARIA main.cpp ${SOURCES})
 
 find_package(Threads REQUIRED)

@@ -161,11 +161,41 @@ CMakeFiles/ARIA.dir/src/navigation/PathPlanner.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ARIA.dir/src/navigation/PathPlanner.cpp.s"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\My Work\Programming\C++\Projects\ARIA\src\navigation\PathPlanner.cpp" -o CMakeFiles\ARIA.dir\src\navigation\PathPlanner.cpp.s
 
+CMakeFiles/ARIA.dir/src/power/Subsystems.cpp.obj: CMakeFiles/ARIA.dir/flags.make
+CMakeFiles/ARIA.dir/src/power/Subsystems.cpp.obj: CMakeFiles/ARIA.dir/includes_CXX.rsp
+CMakeFiles/ARIA.dir/src/power/Subsystems.cpp.obj: C:/My\ Work/Programming/C++/Projects/ARIA/src/power/Subsystems.cpp
+CMakeFiles/ARIA.dir/src/power/Subsystems.cpp.obj: CMakeFiles/ARIA.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/ARIA.dir/src/power/Subsystems.cpp.obj"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ARIA.dir/src/power/Subsystems.cpp.obj -MF CMakeFiles\ARIA.dir\src\power\Subsystems.cpp.obj.d -o CMakeFiles\ARIA.dir\src\power\Subsystems.cpp.obj -c "C:\My Work\Programming\C++\Projects\ARIA\src\power\Subsystems.cpp"
+
+CMakeFiles/ARIA.dir/src/power/Subsystems.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ARIA.dir/src/power/Subsystems.cpp.i"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\My Work\Programming\C++\Projects\ARIA\src\power\Subsystems.cpp" > CMakeFiles\ARIA.dir\src\power\Subsystems.cpp.i
+
+CMakeFiles/ARIA.dir/src/power/Subsystems.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ARIA.dir/src/power/Subsystems.cpp.s"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\My Work\Programming\C++\Projects\ARIA\src\power\Subsystems.cpp" -o CMakeFiles\ARIA.dir\src\power\Subsystems.cpp.s
+
+CMakeFiles/ARIA.dir/src/rover/BatteryModel.cpp.obj: CMakeFiles/ARIA.dir/flags.make
+CMakeFiles/ARIA.dir/src/rover/BatteryModel.cpp.obj: CMakeFiles/ARIA.dir/includes_CXX.rsp
+CMakeFiles/ARIA.dir/src/rover/BatteryModel.cpp.obj: C:/My\ Work/Programming/C++/Projects/ARIA/src/rover/BatteryModel.cpp
+CMakeFiles/ARIA.dir/src/rover/BatteryModel.cpp.obj: CMakeFiles/ARIA.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/ARIA.dir/src/rover/BatteryModel.cpp.obj"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ARIA.dir/src/rover/BatteryModel.cpp.obj -MF CMakeFiles\ARIA.dir\src\rover\BatteryModel.cpp.obj.d -o CMakeFiles\ARIA.dir\src\rover\BatteryModel.cpp.obj -c "C:\My Work\Programming\C++\Projects\ARIA\src\rover\BatteryModel.cpp"
+
+CMakeFiles/ARIA.dir/src/rover/BatteryModel.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ARIA.dir/src/rover/BatteryModel.cpp.i"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\My Work\Programming\C++\Projects\ARIA\src\rover\BatteryModel.cpp" > CMakeFiles\ARIA.dir\src\rover\BatteryModel.cpp.i
+
+CMakeFiles/ARIA.dir/src/rover/BatteryModel.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ARIA.dir/src/rover/BatteryModel.cpp.s"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\My Work\Programming\C++\Projects\ARIA\src\rover\BatteryModel.cpp" -o CMakeFiles\ARIA.dir\src\rover\BatteryModel.cpp.s
+
 CMakeFiles/ARIA.dir/src/sensors/CameraSensor.cpp.obj: CMakeFiles/ARIA.dir/flags.make
 CMakeFiles/ARIA.dir/src/sensors/CameraSensor.cpp.obj: CMakeFiles/ARIA.dir/includes_CXX.rsp
 CMakeFiles/ARIA.dir/src/sensors/CameraSensor.cpp.obj: C:/My\ Work/Programming/C++/Projects/ARIA/src/sensors/CameraSensor.cpp
 CMakeFiles/ARIA.dir/src/sensors/CameraSensor.cpp.obj: CMakeFiles/ARIA.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/ARIA.dir/src/sensors/CameraSensor.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/ARIA.dir/src/sensors/CameraSensor.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ARIA.dir/src/sensors/CameraSensor.cpp.obj -MF CMakeFiles\ARIA.dir\src\sensors\CameraSensor.cpp.obj.d -o CMakeFiles\ARIA.dir\src\sensors\CameraSensor.cpp.obj -c "C:\My Work\Programming\C++\Projects\ARIA\src\sensors\CameraSensor.cpp"
 
 CMakeFiles/ARIA.dir/src/sensors/CameraSensor.cpp.i: cmake_force
@@ -180,7 +210,7 @@ CMakeFiles/ARIA.dir/src/sensors/DistanceSensor.cpp.obj: CMakeFiles/ARIA.dir/flag
 CMakeFiles/ARIA.dir/src/sensors/DistanceSensor.cpp.obj: CMakeFiles/ARIA.dir/includes_CXX.rsp
 CMakeFiles/ARIA.dir/src/sensors/DistanceSensor.cpp.obj: C:/My\ Work/Programming/C++/Projects/ARIA/src/sensors/DistanceSensor.cpp
 CMakeFiles/ARIA.dir/src/sensors/DistanceSensor.cpp.obj: CMakeFiles/ARIA.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/ARIA.dir/src/sensors/DistanceSensor.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/ARIA.dir/src/sensors/DistanceSensor.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ARIA.dir/src/sensors/DistanceSensor.cpp.obj -MF CMakeFiles\ARIA.dir\src\sensors\DistanceSensor.cpp.obj.d -o CMakeFiles\ARIA.dir\src\sensors\DistanceSensor.cpp.obj -c "C:\My Work\Programming\C++\Projects\ARIA\src\sensors\DistanceSensor.cpp"
 
 CMakeFiles/ARIA.dir/src/sensors/DistanceSensor.cpp.i: cmake_force
@@ -195,7 +225,7 @@ CMakeFiles/ARIA.dir/src/sensors/IMUSensor.cpp.obj: CMakeFiles/ARIA.dir/flags.mak
 CMakeFiles/ARIA.dir/src/sensors/IMUSensor.cpp.obj: CMakeFiles/ARIA.dir/includes_CXX.rsp
 CMakeFiles/ARIA.dir/src/sensors/IMUSensor.cpp.obj: C:/My\ Work/Programming/C++/Projects/ARIA/src/sensors/IMUSensor.cpp
 CMakeFiles/ARIA.dir/src/sensors/IMUSensor.cpp.obj: CMakeFiles/ARIA.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/ARIA.dir/src/sensors/IMUSensor.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/ARIA.dir/src/sensors/IMUSensor.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ARIA.dir/src/sensors/IMUSensor.cpp.obj -MF CMakeFiles\ARIA.dir\src\sensors\IMUSensor.cpp.obj.d -o CMakeFiles\ARIA.dir\src\sensors\IMUSensor.cpp.obj -c "C:\My Work\Programming\C++\Projects\ARIA\src\sensors\IMUSensor.cpp"
 
 CMakeFiles/ARIA.dir/src/sensors/IMUSensor.cpp.i: cmake_force
@@ -210,7 +240,7 @@ CMakeFiles/ARIA.dir/src/sensors/Sensor.cpp.obj: CMakeFiles/ARIA.dir/flags.make
 CMakeFiles/ARIA.dir/src/sensors/Sensor.cpp.obj: CMakeFiles/ARIA.dir/includes_CXX.rsp
 CMakeFiles/ARIA.dir/src/sensors/Sensor.cpp.obj: C:/My\ Work/Programming/C++/Projects/ARIA/src/sensors/Sensor.cpp
 CMakeFiles/ARIA.dir/src/sensors/Sensor.cpp.obj: CMakeFiles/ARIA.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/ARIA.dir/src/sensors/Sensor.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/ARIA.dir/src/sensors/Sensor.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ARIA.dir/src/sensors/Sensor.cpp.obj -MF CMakeFiles\ARIA.dir\src\sensors\Sensor.cpp.obj.d -o CMakeFiles\ARIA.dir\src\sensors\Sensor.cpp.obj -c "C:\My Work\Programming\C++\Projects\ARIA\src\sensors\Sensor.cpp"
 
 CMakeFiles/ARIA.dir/src/sensors/Sensor.cpp.i: cmake_force
@@ -225,7 +255,7 @@ CMakeFiles/ARIA.dir/src/sensors/SpectrometerSensor.cpp.obj: CMakeFiles/ARIA.dir/
 CMakeFiles/ARIA.dir/src/sensors/SpectrometerSensor.cpp.obj: CMakeFiles/ARIA.dir/includes_CXX.rsp
 CMakeFiles/ARIA.dir/src/sensors/SpectrometerSensor.cpp.obj: C:/My\ Work/Programming/C++/Projects/ARIA/src/sensors/SpectrometerSensor.cpp
 CMakeFiles/ARIA.dir/src/sensors/SpectrometerSensor.cpp.obj: CMakeFiles/ARIA.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/ARIA.dir/src/sensors/SpectrometerSensor.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/ARIA.dir/src/sensors/SpectrometerSensor.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ARIA.dir/src/sensors/SpectrometerSensor.cpp.obj -MF CMakeFiles\ARIA.dir\src\sensors\SpectrometerSensor.cpp.obj.d -o CMakeFiles\ARIA.dir\src\sensors\SpectrometerSensor.cpp.obj -c "C:\My Work\Programming\C++\Projects\ARIA\src\sensors\SpectrometerSensor.cpp"
 
 CMakeFiles/ARIA.dir/src/sensors/SpectrometerSensor.cpp.i: cmake_force
@@ -240,7 +270,7 @@ CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj: CMakeFiles/ARIA.dir/flags.make
 CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj: CMakeFiles/ARIA.dir/includes_CXX.rsp
 CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj: C:/My\ Work/Programming/C++/Projects/ARIA/src/terrain/Graph.cpp
 CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj: CMakeFiles/ARIA.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj -MF CMakeFiles\ARIA.dir\src\terrain\Graph.cpp.obj.d -o CMakeFiles\ARIA.dir\src\terrain\Graph.cpp.obj -c "C:\My Work\Programming\C++\Projects\ARIA\src\terrain\Graph.cpp"
 
 CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.i: cmake_force
@@ -255,7 +285,7 @@ CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj: CMakeFiles/ARIA.dir/flags.make
 CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj: CMakeFiles/ARIA.dir/includes_CXX.rsp
 CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj: C:/My\ Work/Programming/C++/Projects/ARIA/src/terrain/Grid.cpp
 CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj: CMakeFiles/ARIA.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj -MF CMakeFiles\ARIA.dir\src\terrain\Grid.cpp.obj.d -o CMakeFiles\ARIA.dir\src\terrain\Grid.cpp.obj -c "C:\My Work\Programming\C++\Projects\ARIA\src\terrain\Grid.cpp"
 
 CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.i: cmake_force
@@ -274,6 +304,8 @@ ARIA_OBJECTS = \
 "CMakeFiles/ARIA.dir/src/faults/FaultInjector.cpp.obj" \
 "CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj" \
 "CMakeFiles/ARIA.dir/src/navigation/PathPlanner.cpp.obj" \
+"CMakeFiles/ARIA.dir/src/power/Subsystems.cpp.obj" \
+"CMakeFiles/ARIA.dir/src/rover/BatteryModel.cpp.obj" \
 "CMakeFiles/ARIA.dir/src/sensors/CameraSensor.cpp.obj" \
 "CMakeFiles/ARIA.dir/src/sensors/DistanceSensor.cpp.obj" \
 "CMakeFiles/ARIA.dir/src/sensors/IMUSensor.cpp.obj" \
@@ -291,6 +323,8 @@ ARIA.exe: CMakeFiles/ARIA.dir/src/concurrency/SensorBuffer.cpp.obj
 ARIA.exe: CMakeFiles/ARIA.dir/src/faults/FaultInjector.cpp.obj
 ARIA.exe: CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj
 ARIA.exe: CMakeFiles/ARIA.dir/src/navigation/PathPlanner.cpp.obj
+ARIA.exe: CMakeFiles/ARIA.dir/src/power/Subsystems.cpp.obj
+ARIA.exe: CMakeFiles/ARIA.dir/src/rover/BatteryModel.cpp.obj
 ARIA.exe: CMakeFiles/ARIA.dir/src/sensors/CameraSensor.cpp.obj
 ARIA.exe: CMakeFiles/ARIA.dir/src/sensors/DistanceSensor.cpp.obj
 ARIA.exe: CMakeFiles/ARIA.dir/src/sensors/IMUSensor.cpp.obj
@@ -302,7 +336,7 @@ ARIA.exe: CMakeFiles/ARIA.dir/build.make
 ARIA.exe: CMakeFiles/ARIA.dir/linkLibs.rsp
 ARIA.exe: CMakeFiles/ARIA.dir/objects1.rsp
 ARIA.exe: CMakeFiles/ARIA.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_14) "Linking CXX executable ARIA.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_16) "Linking CXX executable ARIA.exe"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\ARIA.dir\link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

@@ -5,7 +5,7 @@
 
 BatteryModel::BatteryModel(double max_capacity, double curr_capacity, double charging_efficiency)
     : max_capacity_(max_capacity), 
-      curr_capacity_(std::clamp(curr_capacity, 0.0, max_capacity)), 
+      curr_capacity_(curr_capacity), 
       charging_efficiency_(charging_efficiency) {}
 
 void BatteryModel::update(double dt, double active_power_draw, double power_generated) {
@@ -32,4 +32,4 @@ double BatteryModel::get_max_capacity() const {
 
 bool BatteryModel::is_depleted() const {
     return curr_capacity_ <= 0.0;
-}            
+}

@@ -320,6 +320,30 @@ src/rover/BatteryModel.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/rover/BatteryModel.cpp.s
 .PHONY : src/rover/BatteryModel.cpp.s
 
+src/rover/Rover.obj: src/rover/Rover.cpp.obj
+.PHONY : src/rover/Rover.obj
+
+# target to build an object file
+src/rover/Rover.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/rover/Rover.cpp.obj
+.PHONY : src/rover/Rover.cpp.obj
+
+src/rover/Rover.i: src/rover/Rover.cpp.i
+.PHONY : src/rover/Rover.i
+
+# target to preprocess a source file
+src/rover/Rover.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/rover/Rover.cpp.i
+.PHONY : src/rover/Rover.cpp.i
+
+src/rover/Rover.s: src/rover/Rover.cpp.s
+.PHONY : src/rover/Rover.s
+
+# target to generate assembly for a file
+src/rover/Rover.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/rover/Rover.cpp.s
+.PHONY : src/rover/Rover.cpp.s
+
 src/sensors/CameraSensor.obj: src/sensors/CameraSensor.cpp.obj
 .PHONY : src/sensors/CameraSensor.obj
 
@@ -521,6 +545,9 @@ help:
 	@echo ... src/rover/BatteryModel.obj
 	@echo ... src/rover/BatteryModel.i
 	@echo ... src/rover/BatteryModel.s
+	@echo ... src/rover/Rover.obj
+	@echo ... src/rover/Rover.i
+	@echo ... src/rover/Rover.s
 	@echo ... src/sensors/CameraSensor.obj
 	@echo ... src/sensors/CameraSensor.i
 	@echo ... src/sensors/CameraSensor.s

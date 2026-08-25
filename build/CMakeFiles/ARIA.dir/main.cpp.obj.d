@@ -198,11 +198,20 @@ CMakeFiles/ARIA.dir/main.cpp.obj: \
  C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/navigation/AStar.hpp \
  C:/msys64/ucrt64/include/c++/15.2.0/optional \
  C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/faults/FaultInjector.hpp \
- C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/concurrency/SensorBuffer.hpp \
+ C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/rover/Rover.hpp \
+ C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/rover/BatteryModel.hpp \
+ C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/power/Subsystems.hpp \
+ C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/sensors/IMUSensor.hpp \
+ C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/sensors/Sensor.hpp \
  C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/sensors/SensorData.hpp \
  C:/msys64/ucrt64/include/c++/15.2.0/variant \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/monostate.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/parse_numbers.h \
+ C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/sensors/SpectrometerSensor.hpp \
+ C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/materials/MaterialType.hpp \
+ C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/sensors/CameraSensor.hpp \
+ C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/sensors/DistanceSensor.hpp \
+ C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/concurrency/SensorBuffer.hpp \
  C:/msys64/ucrt64/include/c++/15.2.0/deque \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_deque.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/deque.tcc \
@@ -213,14 +222,6 @@ CMakeFiles/ARIA.dir/main.cpp.obj: \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/std_mutex.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/unique_lock.h \
  C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/concurrency/FusionWorker.hpp \
- C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/rover/BatteryModel.hpp \
- C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/power/Subsystems.hpp \
- C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/sensors/IMUSensor.hpp \
- C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/sensors/Sensor.hpp \
- C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/sensors/CameraSensor.hpp \
- C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/sensors/DistanceSensor.hpp \
- C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/sensors/SpectrometerSensor.hpp \
- C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/materials/MaterialType.hpp \
  C:/msys64/ucrt64/include/c++/15.2.0/iomanip \
  C:/msys64/ucrt64/include/c++/15.2.0/locale \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/locale_facets_nonio.h \

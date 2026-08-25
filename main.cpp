@@ -4,25 +4,11 @@
 #include "terrain/Graph.hpp"
 #include "navigation/PathPlanner.hpp"
 #include "faults/FaultInjector.hpp"
-
-// Include buffers and fusion worker
-#include "concurrency/SensorBuffer.hpp"
-#include "concurrency/FusionWorker.hpp"
-
-// Include power subsystem
-#include "rover/BatteryModel.hpp"
-#include "power/Subsystems.hpp"
-
-// Include all sensor headers
-#include "sensors/SensorData.hpp"
-#include "sensors/IMUSensor.hpp"
-#include "sensors/CameraSensor.hpp"
-#include "sensors/DistanceSensor.hpp"
-#include "sensors/SpectrometerSensor.hpp"
+#include "rover/Rover.hpp" // Includes all sensors, buffers, battery, and fusion
 
 #include <iostream>
 #include <iomanip>
-#include <variant>
+#include <cmath>
 
 int main() {
     constexpr size_t WIDTH = 10;
@@ -59,28 +45,10 @@ int main() {
     PathPlanner planner(&graph, &grid, start_node, goal_node);
     planner.plan_path();
 
-    // 4. Instantiate Sensors, Sensor Buffers, FusionWorker & Power Subsystem
-    std::cout << "[4/5] Initializing Hardware, Buffers, Fusion & Power Subsystems...\n";
-    
-    // Power subsystem (360,000 J capacity = 100 Wh, 90% transfer efficiency)
-    BatteryModel battery(360000.0, 360000.0, 0.90);
-
-    // Dedicated buffers per sensor category
-    SensorBuffer imu_buffer(10);
-    SensorBuffer dist_buffer(10);
-    SensorBuffer cam_buffer(10);
-
-    // Hardware Sensor Drivers
-    IMUSensor imu("IMU-01");
-    
-    DistanceSensor dist_sensor("LIDAR-01");
-    dist_sensor.map_world(&grid);
-
-    CameraSensor cam_sensor("CAM-01", 16, 0.01, 1.047); // 16px res, low noise
-    cam_sensor.map_world(&grid);
-
-    // Sensor Fusion Engine bound to the three buffers
-    FusionWorker fusion_worker(imu_buffer, dist_buffer, cam_buffer);
+    // 4. Instantiate the Rover (Encapsulates power, sensors, and fusion)
+    std::cout << "[4/5] Initializing ARIA Rover Subsystems...\n";
+    Rover aria("ARIA-1", "RVR-001", 0);
+    aria.connect_to_world(&grid);
 
     // ==========================================
     // 5. STEP-BY-STEP SIMULATION & FUSION RUN
@@ -88,12 +56,14 @@ int main() {
     std::cout << "\n[5/5] Starting Rover Mission & Telemetry Fusion...\n";
     std::cout << "------------------------------------------\n";
 
-    size_t step_count = 0;
     bool mission_complete = false;
     uint64_t current_sim_time = 1000; // Sim timestamp in ms
+    
+    double prev_x = 0.0;
+    double prev_y = 0.0;
+    size_t step_count = 0;
 
     while (!mission_complete) {
-        std::cout << "  [DEBUG] Calling get_next_step()...\n" << std::flush;
         std::optional<size_t> next_node = planner.get_next_step(grid);
 
         if (!next_node.has_value()) {
@@ -107,59 +77,21 @@ int main() {
             }
         }
 
-        step_count++;
         current_sim_time += 100; // Advance simulation time by 100ms per step
         constexpr double dt_seconds = 0.1; // 100ms = 0.1s
 
         double rx = static_cast<double>(*next_node % WIDTH);
         double ry = static_cast<double>(*next_node / WIDTH);
-
-        // Determine active hardware subsystems during drive steps
-        Subsystem active_sys = Subsystem::Compute | Subsystem::IMU | 
-                               Subsystem::Lidar   | Subsystem::Camera | 
-                               Subsystem::Motors;
-
-        double current_draw_watts = calculate_active_power(active_sys);
-
-        // Update power subsystem state
-        battery.update(dt_seconds, current_draw_watts, 0.0);
-
-        std::cout << "  Step " << std::setw(2) << step_count 
-                  << " | Rover at (" << rx << ", " << ry << ")"
-                  << " | Draw: " << std::fixed << std::setprecision(1) << current_draw_watts << "W"
-                  << " | SoC: " << std::setprecision(4) << (battery.get_soc() * 100.0) << "%\n" << std::flush;
-
-        // Emergency low-power check
-        if (battery.is_depleted()) {
-            std::cout << "  [CRITICAL] Mission Aborted: Battery completely depleted!\n" << std::flush;
-            break;
-        }
-
-        // Update sensor hardware positions
-        dist_sensor.update_pos(rx, ry, 0.0);
-        cam_sensor.update_pos(rx, ry, 0.0);
-
-        // Read and push measurements to respective buffers
-        std::cout << "  [DEBUG] Reading IMU...\n" << std::flush;
-        SensorMeasurement imu_meas  = imu.read_data();
         
-        std::cout << "  [DEBUG] Reading Distance Sensor...\n" << std::flush;
-        SensorMeasurement dist_meas = dist_sensor.read_data();
-        
-        std::cout << "  [DEBUG] Reading Camera Sensor...\n" << std::flush;
-        SensorMeasurement cam_meas  = cam_sensor.read_data();
+        // Calculate dynamic yaw based on movement direction
+        double yaw = std::atan2(ry - prev_y, rx - prev_x);
 
-        imu_meas.timestamp  = current_sim_time;
-        dist_meas.timestamp = current_sim_time;
-        cam_meas.timestamp  = current_sim_time;
+        // Run the entire rover subsystem suite in one call!
+        aria.step(rx, ry, yaw, dt_seconds, current_sim_time);
 
-        imu_buffer.push(imu_meas);
-        dist_buffer.push(dist_meas);
-        cam_buffer.push(cam_meas);
-
-        // Run Kalman update step in FusionWorker
-        std::cout << "  [DEBUG] Updating FusionWorker...\n" << std::flush;
-        fusion_worker.update(current_sim_time);
+        prev_x = rx;
+        prev_y = ry;
+        step_count++;
 
         // Goal Condition
         if (*next_node == goal_node) {
@@ -168,65 +100,69 @@ int main() {
             break;
         }
 
-        // Fault Injection
+        // Fault Injection (Will trigger the camera anomaly detector shortly after!)
         if (step_count == 3) {
             std::cout << "\n  [EVENT] DYNAMIC FAULT: Meteor Impact at (4,4)!\n" << std::flush;
             injector.trigger_meteor_crash(4, 4, 2);
             graph = Graph::grid_to_graph(grid);
             planner.plan_path();
         }
+        
+        // Emergency power check
+        if (aria.get_battery().is_depleted()) {
+            break;
+        }
     }
 
     // ==========================================
-    // 6. UNIT VERIFICATION: SENSORBUFFER
+    // 6. UNIT VERIFICATION: SENSORBUFFERS
     // ==========================================
     std::cout << "\n==========================================\n";
-    std::cout << "   RUNNING UNIT TEST: SensorBuffer        \n";
+    std::cout << "   RUNNING UNIT TEST: SensorBuffers       \n";
     std::cout << "==========================================\n";
 
-    std::cout << "[Test 1] IMU Buffer Size: " << imu_buffer.size() 
-              << " / Capacity: " << imu_buffer.capacity() << "\n";
+    SensorBuffer& imu_buf = aria.get_imu_buffer();
+    std::cout << "[Test 1] IMU Buffer Size: " << imu_buf.size() 
+              << " / Capacity: " << imu_buf.capacity() << "\n";
 
-    std::optional<SensorMeasurement> latest_imu = imu_buffer.get_latest();
-    if (latest_imu.has_value()) {
+    if (auto latest_imu = imu_buf.get_latest()) {
         auto data = std::get<IMUData>(latest_imu->data);
         std::cout << "[Test 2] get_latest() IMU Accel Z: " << data.accel.z 
                   << " m/s^2 (Timestamp: " << latest_imu->timestamp << " ms)\n";
     }
 
-    imu_buffer.clear();
-    std::cout << "[Test 3] After clear() -> empty(): " << (imu_buffer.empty() ? "true" : "false") 
-              << " | size(): " << imu_buffer.size() << "\n";
-
     // ==========================================
-    // 7. UNIT VERIFICATION: FUSIONWORKER
+    // 7. UNIT VERIFICATION: SPECTROMETER ANOMALY
     // ==========================================
     std::cout << "\n==========================================\n";
-    std::cout << "   RUNNING UNIT TEST: FusionWorker State  \n";
+    std::cout << "   RUNNING UNIT TEST: Science Payload     \n";
+    std::cout << "==========================================\n";
+    
+    SensorBuffer& spect_buf = aria.get_spect_buffer();
+    std::cout << "[Science 1] Spectrometer Readings Taken: " << spect_buf.size() << "\n";
+    
+    if (!spect_buf.empty()) {
+        std::cout << "[Science 2] SUCCESS: Anomaly was detected and logged!\n";
+        auto latest_spect = spect_buf.get_latest();
+        std::cout << "            Last anomaly logged at sim time: " << latest_spect->timestamp << " ms\n";
+    } else {
+        std::cout << "[Science 2] FAILED: No anomalies were detected.\n";
+    }
+
+    // ==========================================
+    // 8. UNIT VERIFICATION: FUSION & POWER
+    // ==========================================
+    std::cout << "\n==========================================\n";
+    std::cout << "   RUNNING UNIT TEST: Fusion & Power      \n";
     std::cout << "==========================================\n";
 
-    RoverState final_state = fusion_worker.get_state();
-
+    RoverState final_state = aria.get_fusion_worker().get_state();
     std::cout << std::fixed << std::setprecision(4);
-    std::cout << "[State] Estimated Position (X, Y, Z): (" 
-              << final_state.x << ", " << final_state.y << ", " << final_state.z << ") m\n";
-    std::cout << "[State] Estimated Velocity (Vx, Vy, Vz): (" 
-              << final_state.vx << ", " << final_state.vy << ", " << final_state.vz << ") m/s\n";
-    std::cout << "[State] Orientation (Roll, Pitch, Yaw): (" 
-              << final_state.roll << ", " << final_state.pitch << ", " << final_state.yaw << ") rad\n";
-    std::cout << "[State] Last Updated Timestamp: " << final_state.timestamp << " ms\n";
+    std::cout << "[State] Estimated Position (X, Y): (" 
+              << final_state.x << ", " << final_state.y << ") m\n";
 
-    // ==========================================
-    // 8. UNIT VERIFICATION: POWER SUBSYSTEM
-    // ==========================================
-    std::cout << "\n==========================================\n";
-    std::cout << "   RUNNING UNIT TEST: Power & Battery     \n";
-    std::cout << "==========================================\n";
-
-    std::cout << "[Power] Remaining Energy: " << battery.get_curr_energy() 
-              << " / " << battery.get_max_capacity() << " Joules\n";
-    std::cout << "[Power] Final State of Charge (SoC): " << (battery.get_soc() * 100.0) << "%\n";
-    std::cout << "[Power] Battery Depleted Check: " << (battery.is_depleted() ? "YES" : "NO") << "\n";
+    BatteryModel& bat = aria.get_battery();
+    std::cout << "[Power] Final State of Charge (SoC): " << (bat.get_soc() * 100.0) << "%\n";
 
     std::cout << "\nAll test suites executed successfully.\n";
     std::cout << "==========================================\n";

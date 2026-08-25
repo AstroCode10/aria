@@ -18,6 +18,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/ARIA.dir/src/power/Subsystems.cpp.obj.d"
   "CMakeFiles/ARIA.dir/src/rover/BatteryModel.cpp.obj"
   "CMakeFiles/ARIA.dir/src/rover/BatteryModel.cpp.obj.d"
+  "CMakeFiles/ARIA.dir/src/rover/Rover.cpp.obj"
+  "CMakeFiles/ARIA.dir/src/rover/Rover.cpp.obj.d"
   "CMakeFiles/ARIA.dir/src/sensors/CameraSensor.cpp.obj"
   "CMakeFiles/ARIA.dir/src/sensors/CameraSensor.cpp.obj.d"
   "CMakeFiles/ARIA.dir/src/sensors/DistanceSensor.cpp.obj"

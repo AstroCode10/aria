@@ -30,6 +30,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/ARIA.dir/src/sensors/Sensor.cpp.obj.d"
   "CMakeFiles/ARIA.dir/src/sensors/SpectrometerSensor.cpp.obj"
   "CMakeFiles/ARIA.dir/src/sensors/SpectrometerSensor.cpp.obj.d"
+  "CMakeFiles/ARIA.dir/src/telemetry/Logger.cpp.obj"
+  "CMakeFiles/ARIA.dir/src/telemetry/Logger.cpp.obj.d"
   "CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj"
   "CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj.d"
   "CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj"

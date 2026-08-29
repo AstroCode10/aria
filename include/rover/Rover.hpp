@@ -11,6 +11,7 @@
 #include "concurrency/SensorBuffer.hpp"
 #include "concurrency/FusionWorker.hpp"
 #include "terrain/Grid.hpp"
+#include "telemetry/Logger.hpp"
 
 #include <iostream>
 #include <cstdint>
@@ -21,6 +22,9 @@ class Rover {
         std::string name_;
         std::string id_;
         size_t step_count_;
+
+        // Pointer to logger
+        Logger* logger_ptr_{nullptr};
 
         // Power System
         BatteryModel battery_;
@@ -42,9 +46,10 @@ class Rover {
 
         // Pointer to grid
         Grid* grid_ptr_{nullptr};
+        
 
     public:
-        Rover(std::string name, std::string id, size_t step_count);
+        Rover(std::string name, std::string id, size_t step_count, Logger* logger_ptr);
 
         void connect_to_world(Grid* grid);
         void step(double x, double y, double yaw, double dt, uint64_t timestamp);

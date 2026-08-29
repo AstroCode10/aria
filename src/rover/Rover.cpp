@@ -7,12 +7,13 @@
 #include <iomanip>
 #include <variant>
 
-Rover::Rover(std::string name, std::string id, size_t step_count) :
+Rover::Rover(std::string name, std::string id, size_t step_count, Logger* logger_ptr) :
     name_(std::move(name)),
     id_(std::move(id)),
     step_count_(step_count),
+    logger_ptr_(logger_ptr),
     battery_(360000.0, 360000.0, 0.90),
-    active_subsystems_(Subsystem::Compute | Subsystem::IMU | Subsystem::Lidar   | Subsystem::Camera | Subsystem::Motors),
+    active_subsystems_(Subsystem::Compute | Subsystem::IMU | Subsystem::Lidar | Subsystem::Camera | Subsystem::Motors),
     imu_sensor_("IMU-01"),
     spect_sensor_("SPECT-01"),
     cam_sensor_("CAM-01", 16, 0.01, 1.047),
@@ -31,10 +32,11 @@ void Rover::connect_to_world(Grid* grid) {
 
 void Rover::step(double x, double y, double yaw, double dt, uint64_t timestamp) {
     step_count_++;
-    
 
     double current_draw_watts = calculate_active_power(active_subsystems_);
     battery_.update(dt, current_draw_watts, 0.0);
+
+    logger_ptr_->log_telemetry(timestamp, x, y, current_draw_watts, battery_.get_soc());
 
     std::cout << "  Step " << std::setw(2) << step_count_ 
                   << " | Rover at (" << x << ", " << y << ")"
@@ -51,6 +53,8 @@ void Rover::step(double x, double y, double yaw, double dt, uint64_t timestamp) 
         cam_sensor_.update_pos(x, y, yaw);
 
         // Read and push measurements to respective buffers
+        logger_ptr_->log_event(timestamp, LogLevel::INFO, "SENSORS", "Reading sensors");
+
         std::cout << "Reading IMU...\n" << std::flush;
         SensorMeasurement imu_meas  = imu_sensor_.read_data();
         
@@ -68,6 +72,12 @@ void Rover::step(double x, double y, double yaw, double dt, uint64_t timestamp) 
             // Save it to the buffer so it isn't lost!
             spect_buffer_.push(spect_meas);
 
+            if (const auto* spect_data = std::get_if<SpectrometerData>(&spect_meas.data)) {
+                logger_ptr_->log_payload(timestamp, "SPECT-01", x, y, spect_data->wavelengths, spect_data->intensities);
+            } else {
+                logger_ptr_->log_event(timestamp, LogLevel::WARN, "SPECT", "Anomaly detected but payload missing");
+            }
+
             std::cout << "  [SPECTROMETER] Reading taken at: ("<< x << ", " << y << ")\n";
         }
 
@@ -79,6 +89,7 @@ void Rover::step(double x, double y, double yaw, double dt, uint64_t timestamp) 
         dist_buffer_.push(dist_meas);
         cam_buffer_.push(cam_meas);
 
+        logger_ptr_->log_event(timestamp, LogLevel::INFO, "FUSION", "Updating FusionWorker");
         std::cout << "  Updating FusionWorker...\n" << std::flush;
         fusion_worker_.update(timestamp);
     }

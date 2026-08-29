@@ -281,11 +281,26 @@ CMakeFiles/ARIA.dir/src/sensors/SpectrometerSensor.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ARIA.dir/src/sensors/SpectrometerSensor.cpp.s"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\My Work\Programming\C++\Projects\ARIA\src\sensors\SpectrometerSensor.cpp" -o CMakeFiles\ARIA.dir\src\sensors\SpectrometerSensor.cpp.s
 
+CMakeFiles/ARIA.dir/src/telemetry/Logger.cpp.obj: CMakeFiles/ARIA.dir/flags.make
+CMakeFiles/ARIA.dir/src/telemetry/Logger.cpp.obj: CMakeFiles/ARIA.dir/includes_CXX.rsp
+CMakeFiles/ARIA.dir/src/telemetry/Logger.cpp.obj: C:/My\ Work/Programming/C++/Projects/ARIA/src/telemetry/Logger.cpp
+CMakeFiles/ARIA.dir/src/telemetry/Logger.cpp.obj: CMakeFiles/ARIA.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/ARIA.dir/src/telemetry/Logger.cpp.obj"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ARIA.dir/src/telemetry/Logger.cpp.obj -MF CMakeFiles\ARIA.dir\src\telemetry\Logger.cpp.obj.d -o CMakeFiles\ARIA.dir\src\telemetry\Logger.cpp.obj -c "C:\My Work\Programming\C++\Projects\ARIA\src\telemetry\Logger.cpp"
+
+CMakeFiles/ARIA.dir/src/telemetry/Logger.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ARIA.dir/src/telemetry/Logger.cpp.i"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\My Work\Programming\C++\Projects\ARIA\src\telemetry\Logger.cpp" > CMakeFiles\ARIA.dir\src\telemetry\Logger.cpp.i
+
+CMakeFiles/ARIA.dir/src/telemetry/Logger.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ARIA.dir/src/telemetry/Logger.cpp.s"
+	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\My Work\Programming\C++\Projects\ARIA\src\telemetry\Logger.cpp" -o CMakeFiles\ARIA.dir\src\telemetry\Logger.cpp.s
+
 CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj: CMakeFiles/ARIA.dir/flags.make
 CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj: CMakeFiles/ARIA.dir/includes_CXX.rsp
 CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj: C:/My\ Work/Programming/C++/Projects/ARIA/src/terrain/Graph.cpp
 CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj: CMakeFiles/ARIA.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj -MF CMakeFiles\ARIA.dir\src\terrain\Graph.cpp.obj.d -o CMakeFiles\ARIA.dir\src\terrain\Graph.cpp.obj -c "C:\My Work\Programming\C++\Projects\ARIA\src\terrain\Graph.cpp"
 
 CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.i: cmake_force
@@ -300,7 +315,7 @@ CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj: CMakeFiles/ARIA.dir/flags.make
 CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj: CMakeFiles/ARIA.dir/includes_CXX.rsp
 CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj: C:/My\ Work/Programming/C++/Projects/ARIA/src/terrain/Grid.cpp
 CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj: CMakeFiles/ARIA.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj"
 	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj -MF CMakeFiles\ARIA.dir\src\terrain\Grid.cpp.obj.d -o CMakeFiles\ARIA.dir\src\terrain\Grid.cpp.obj -c "C:\My Work\Programming\C++\Projects\ARIA\src\terrain\Grid.cpp"
 
 CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.i: cmake_force
@@ -327,6 +342,7 @@ ARIA_OBJECTS = \
 "CMakeFiles/ARIA.dir/src/sensors/IMUSensor.cpp.obj" \
 "CMakeFiles/ARIA.dir/src/sensors/Sensor.cpp.obj" \
 "CMakeFiles/ARIA.dir/src/sensors/SpectrometerSensor.cpp.obj" \
+"CMakeFiles/ARIA.dir/src/telemetry/Logger.cpp.obj" \
 "CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj" \
 "CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj"
 
@@ -347,13 +363,14 @@ ARIA.exe: CMakeFiles/ARIA.dir/src/sensors/DistanceSensor.cpp.obj
 ARIA.exe: CMakeFiles/ARIA.dir/src/sensors/IMUSensor.cpp.obj
 ARIA.exe: CMakeFiles/ARIA.dir/src/sensors/Sensor.cpp.obj
 ARIA.exe: CMakeFiles/ARIA.dir/src/sensors/SpectrometerSensor.cpp.obj
+ARIA.exe: CMakeFiles/ARIA.dir/src/telemetry/Logger.cpp.obj
 ARIA.exe: CMakeFiles/ARIA.dir/src/terrain/Graph.cpp.obj
 ARIA.exe: CMakeFiles/ARIA.dir/src/terrain/Grid.cpp.obj
 ARIA.exe: CMakeFiles/ARIA.dir/build.make
 ARIA.exe: CMakeFiles/ARIA.dir/linkLibs.rsp
 ARIA.exe: CMakeFiles/ARIA.dir/objects1.rsp
 ARIA.exe: CMakeFiles/ARIA.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_17) "Linking CXX executable ARIA.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="C:\My Work\Programming\C++\Projects\ARIA\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_18) "Linking CXX executable ARIA.exe"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\ARIA.dir\link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

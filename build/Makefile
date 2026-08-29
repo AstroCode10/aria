@@ -464,6 +464,30 @@ src/sensors/SpectrometerSensor.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/sensors/SpectrometerSensor.cpp.s
 .PHONY : src/sensors/SpectrometerSensor.cpp.s
 
+src/telemetry/Logger.obj: src/telemetry/Logger.cpp.obj
+.PHONY : src/telemetry/Logger.obj
+
+# target to build an object file
+src/telemetry/Logger.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/telemetry/Logger.cpp.obj
+.PHONY : src/telemetry/Logger.cpp.obj
+
+src/telemetry/Logger.i: src/telemetry/Logger.cpp.i
+.PHONY : src/telemetry/Logger.i
+
+# target to preprocess a source file
+src/telemetry/Logger.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/telemetry/Logger.cpp.i
+.PHONY : src/telemetry/Logger.cpp.i
+
+src/telemetry/Logger.s: src/telemetry/Logger.cpp.s
+.PHONY : src/telemetry/Logger.s
+
+# target to generate assembly for a file
+src/telemetry/Logger.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/telemetry/Logger.cpp.s
+.PHONY : src/telemetry/Logger.cpp.s
+
 src/terrain/Graph.obj: src/terrain/Graph.cpp.obj
 .PHONY : src/terrain/Graph.obj
 
@@ -563,6 +587,9 @@ help:
 	@echo ... src/sensors/SpectrometerSensor.obj
 	@echo ... src/sensors/SpectrometerSensor.i
 	@echo ... src/sensors/SpectrometerSensor.s
+	@echo ... src/telemetry/Logger.obj
+	@echo ... src/telemetry/Logger.i
+	@echo ... src/telemetry/Logger.s
 	@echo ... src/terrain/Graph.obj
 	@echo ... src/terrain/Graph.i
 	@echo ... src/terrain/Graph.s

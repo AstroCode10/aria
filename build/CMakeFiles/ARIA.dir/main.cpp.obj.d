@@ -195,6 +195,23 @@ CMakeFiles/ARIA.dir/main.cpp.obj: \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/node_handle.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/erase_if.h \
  C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/navigation/PathPlanner.hpp \
+ C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/telemetry/Logger.hpp \
+ C:/msys64/ucrt64/include/c++/15.2.0/mutex \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/chrono.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/ratio \
+ C:/msys64/ucrt64/include/c++/15.2.0/ctime \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/parse_numbers.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/std_mutex.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/unique_lock.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/atomic \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/atomic_base.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/atomic_lockfree_defines.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/atomic_wait.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/fstream \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/codecvt.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/basic_file.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/c++io.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/fstream.tcc \
  C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/navigation/AStar.hpp \
  C:/msys64/ucrt64/include/c++/15.2.0/optional \
  C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/faults/FaultInjector.hpp \
@@ -206,7 +223,6 @@ CMakeFiles/ARIA.dir/main.cpp.obj: \
  C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/sensors/SensorData.hpp \
  C:/msys64/ucrt64/include/c++/15.2.0/variant \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/monostate.h \
- C:/msys64/ucrt64/include/c++/15.2.0/bits/parse_numbers.h \
  C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/sensors/SpectrometerSensor.hpp \
  C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/materials/MaterialType.hpp \
  C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/sensors/CameraSensor.hpp \
@@ -215,19 +231,12 @@ CMakeFiles/ARIA.dir/main.cpp.obj: \
  C:/msys64/ucrt64/include/c++/15.2.0/deque \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_deque.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/deque.tcc \
- C:/msys64/ucrt64/include/c++/15.2.0/mutex \
- C:/msys64/ucrt64/include/c++/15.2.0/bits/chrono.h \
- C:/msys64/ucrt64/include/c++/15.2.0/ratio \
- C:/msys64/ucrt64/include/c++/15.2.0/ctime \
- C:/msys64/ucrt64/include/c++/15.2.0/bits/std_mutex.h \
- C:/msys64/ucrt64/include/c++/15.2.0/bits/unique_lock.h \
  C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/concurrency/FusionWorker.hpp \
  C:/msys64/ucrt64/include/c++/15.2.0/iomanip \
  C:/msys64/ucrt64/include/c++/15.2.0/locale \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/locale_facets_nonio.h \
  C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/time_members.h \
  C:/msys64/ucrt64/include/c++/15.2.0/x86_64-w64-mingw32/bits/messages_members.h \
- C:/msys64/ucrt64/include/c++/15.2.0/bits/codecvt.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/locale_facets_nonio.tcc \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/locale_conv.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/quoted_string.h \

@@ -1,12 +1,5 @@
 // main.cpp
 
-#include "terrain/Grid.hpp"
-#include "terrain/Graph.hpp"
-#include "navigation/PathPlanner.hpp"
-#include "faults/FaultInjector.hpp"
-#include "rover/Rover.hpp" // Includes all sensors, buffers, battery, and fusion
-#include "telemetry/Logger.hpp"
-
 #include <iostream>
 #include <iomanip>
 #include <cmath>

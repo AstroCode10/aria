@@ -56,8 +56,16 @@ class Rover {
         void sample_spectrometer(uint64_t timestamp);
         bool is_anomaly(SensorMeasurement& cam_meas);
 
+        IMUSensor& get_imu_sensor();
+        SpectrometerSensor& get_spect_sensor();
+        CameraSensor& get_cam_sensor();
+        DistanceSensor& get_dist_sensor();
+
         SensorBuffer& get_imu_buffer();
         SensorBuffer& get_spect_buffer();
+        SensorBuffer& get_cam_buffer();
+        SensorBuffer& get_dist_buffer();
+
         FusionWorker& get_fusion_worker();
         BatteryModel& get_battery();
 };

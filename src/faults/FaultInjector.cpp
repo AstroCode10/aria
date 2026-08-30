@@ -4,20 +4,22 @@
 #include <iostream>
 #include <algorithm>
 #include <cmath>
+#include <format>
 
-FaultInjector::FaultInjector(Grid* grid_ptr) 
-    : grid_ptr_(grid_ptr), rng_(std::random_device{}()) {}
+FaultInjector::FaultInjector(Grid* grid_ptr, Logger* logger_ptr, MissionControl* mission_control_ptr) 
+    : grid_ptr_(grid_ptr), logger_ptr_(logger_ptr), mission_control_ptr_(mission_control_ptr), rng_(std::random_device{}()) {}
 
-void FaultInjector::trigger_rockslide(size_t row, size_t col) {
+void FaultInjector::trigger_rockslide_(size_t row, size_t col) {
     if (grid_ptr_ == nullptr) return;
 
     // Instantly mark the specific grid cell as an impassable hazard
     grid_ptr_->set_hazard(row, col); 
-    std::cout << "[ROCKSLIDE] Critical Alert: Rockslide detected at (" 
-              << row << ", " << col << ")" << std::endl;
+    std::string message = std::format("Rockslide detected at ({},{})", row, col);
+    logger_ptr_->log_event(mission_control_ptr_->get_current_sim_time(), LogLevel::FAULT, "FAULT", message); // DP THE SAME
+    mission_control_ptr_->get_recent_events().push_back(message); // FOR PATHPLANNER AND MAKE EVENTS DATA STRUCTURE A DEQUE
 }
 
-void FaultInjector::trigger_meteor_crash(size_t center_row, size_t center_col, int radius) {
+void FaultInjector::trigger_meteor_crash_(size_t center_row, size_t center_col, int radius) {
     if (grid_ptr_ == nullptr || radius <= 0) return;
 
     // Mark center as an a hazard
@@ -37,20 +39,20 @@ void FaultInjector::trigger_meteor_crash(size_t center_row, size_t center_col, i
     int min_col = std::max(0, static_cast<int>(center_col) - radius);
     int max_col = std::min(static_cast<int>(grid_ptr_->get_width()) - 1, static_cast<int>(center_col) + radius);
 
-    double radius_sq = static_cast<double>(radius * radius);
+    double radius_sq = static_cast<double>(std::pow(radius, 2));
     size_t affected_cells = 0;
 
     // Distribution for per-cell surface micro-roughness (avoids unrealistically smooth terrain)
     std::uniform_real_distribution<double> cell_jitter(-0.15, 0.15);
 
     // Iterate over the bounding box surrounding the impact center
-    for (int r = min_row; r <= max_row; ++r) {
-        for (int c = min_col; c <= max_col; ++c) {
+    for (int r = min_row; r <= max_row; r++) {
+        for (int c = min_col; c <= max_col; c++) {
             
             // Calculate squared Euclidean distance from impact center
             double dr = static_cast<double>(r) - static_cast<double>(center_row);
             double dc = static_cast<double>(c) - static_cast<double>(center_col);
-            double dist_sq = (dr * dr) + (dc * dc);
+            double dist_sq = std::pow(dr, 2) + std::pow(dc, 2);
 
             // Filter cells to ensure we only deform terrain INSIDE the circular radius
             if (dist_sq <= radius_sq) {
@@ -78,4 +80,16 @@ void FaultInjector::trigger_meteor_crash(size_t center_row, size_t center_col, i
 
     std::cout << "[METEOR IMPACT] Critical Alert: Meteor Impact detected affecting " 
               << affected_cells << " cells" << std::endl;
+}
+
+void FaultInjector::inject_fault(size_t row, size_t col) {
+    std::uniform_int_distribution<int> fault_type_prob(1, 4);
+    if (fault_prob(rng_) <= 3) {
+        trigger_rockslide_(row, col);
+    }
+
+    else {
+        std::uniform_int_distribution<int> radius_dist(1, 20);
+        trigger_meteor_crash_(row, col, radius_dist(rng_));
+    }
 }

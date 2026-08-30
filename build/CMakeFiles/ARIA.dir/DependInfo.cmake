@@ -12,6 +12,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "C:/My Work/Programming/C++/Projects/ARIA/src/concurrency/FusionWorker.cpp" "CMakeFiles/ARIA.dir/src/concurrency/FusionWorker.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/concurrency/FusionWorker.cpp.obj.d"
   "C:/My Work/Programming/C++/Projects/ARIA/src/concurrency/SensorBuffer.cpp" "CMakeFiles/ARIA.dir/src/concurrency/SensorBuffer.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/concurrency/SensorBuffer.cpp.obj.d"
   "C:/My Work/Programming/C++/Projects/ARIA/src/faults/FaultInjector.cpp" "CMakeFiles/ARIA.dir/src/faults/FaultInjector.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/faults/FaultInjector.cpp.obj.d"
+  "C:/My Work/Programming/C++/Projects/ARIA/src/mission/MissionControl.cpp" "CMakeFiles/ARIA.dir/src/mission/MissionControl.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/mission/MissionControl.cpp.obj.d"
   "C:/My Work/Programming/C++/Projects/ARIA/src/navigation/AStar.cpp" "CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj.d"
   "C:/My Work/Programming/C++/Projects/ARIA/src/navigation/PathPlanner.cpp" "CMakeFiles/ARIA.dir/src/navigation/PathPlanner.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/navigation/PathPlanner.cpp.obj.d"
   "C:/My Work/Programming/C++/Projects/ARIA/src/power/Subsystems.cpp" "CMakeFiles/ARIA.dir/src/power/Subsystems.cpp.obj" "gcc" "CMakeFiles/ARIA.dir/src/power/Subsystems.cpp.obj.d"

@@ -10,6 +10,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/ARIA.dir/src/concurrency/SensorBuffer.cpp.obj.d"
   "CMakeFiles/ARIA.dir/src/faults/FaultInjector.cpp.obj"
   "CMakeFiles/ARIA.dir/src/faults/FaultInjector.cpp.obj.d"
+  "CMakeFiles/ARIA.dir/src/mission/MissionControl.cpp.obj"
+  "CMakeFiles/ARIA.dir/src/mission/MissionControl.cpp.obj.d"
   "CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj"
   "CMakeFiles/ARIA.dir/src/navigation/AStar.cpp.obj.d"
   "CMakeFiles/ARIA.dir/src/navigation/PathPlanner.cpp.obj"

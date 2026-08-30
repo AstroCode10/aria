@@ -224,6 +224,30 @@ src/faults/FaultInjector.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/faults/FaultInjector.cpp.s
 .PHONY : src/faults/FaultInjector.cpp.s
 
+src/mission/MissionControl.obj: src/mission/MissionControl.cpp.obj
+.PHONY : src/mission/MissionControl.obj
+
+# target to build an object file
+src/mission/MissionControl.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/mission/MissionControl.cpp.obj
+.PHONY : src/mission/MissionControl.cpp.obj
+
+src/mission/MissionControl.i: src/mission/MissionControl.cpp.i
+.PHONY : src/mission/MissionControl.i
+
+# target to preprocess a source file
+src/mission/MissionControl.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/mission/MissionControl.cpp.i
+.PHONY : src/mission/MissionControl.cpp.i
+
+src/mission/MissionControl.s: src/mission/MissionControl.cpp.s
+.PHONY : src/mission/MissionControl.s
+
+# target to generate assembly for a file
+src/mission/MissionControl.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ARIA.dir\build.make CMakeFiles/ARIA.dir/src/mission/MissionControl.cpp.s
+.PHONY : src/mission/MissionControl.cpp.s
+
 src/navigation/AStar.obj: src/navigation/AStar.cpp.obj
 .PHONY : src/navigation/AStar.obj
 
@@ -557,6 +581,9 @@ help:
 	@echo ... src/faults/FaultInjector.obj
 	@echo ... src/faults/FaultInjector.i
 	@echo ... src/faults/FaultInjector.s
+	@echo ... src/mission/MissionControl.obj
+	@echo ... src/mission/MissionControl.i
+	@echo ... src/mission/MissionControl.s
 	@echo ... src/navigation/AStar.obj
 	@echo ... src/navigation/AStar.i
 	@echo ... src/navigation/AStar.s

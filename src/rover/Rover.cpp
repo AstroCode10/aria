@@ -6,6 +6,7 @@
 #include <iostream>
 #include <iomanip>
 #include <variant>
+#include <algorithm>
 
 Rover::Rover(std::string name, std::string id, size_t step_count, Logger* logger_ptr) :
     name_(std::move(name)),
@@ -103,30 +104,76 @@ bool Rover::is_anomaly(SensorMeasurement& cam_meas) {
         return false; 
     }
 
-    double sum = 0.0;
+    const size_t WINDOW_SIZE = 4;
+    const size_t total_pixels = cam_data->raw_pixels.size();
 
-    std::cout << "[DEBUG] RAW PIXELS: ";
-
-    for (uint8_t pixel : cam_data->raw_pixels) {
-        std::cout << static_cast<int>(pixel) << "    ";
-        sum += pixel;
+    if (total_pixels < WINDOW_SIZE) {
+        return false;
     }
+
+    // Store the variance of every single window in this frame
+    std::vector<double> window_variances;
+    window_variances.reserve(total_pixels - WINDOW_SIZE + 1);
+
+    // Calculate variance for all segments
+    for (size_t i = 0; i <= total_pixels - WINDOW_SIZE; ++i) {
+        double sum = 0.0;
+        for (size_t j = 0; j < WINDOW_SIZE; ++j) {
+            sum += cam_data->raw_pixels[i + j];
+        }
+        double window_mean = sum / WINDOW_SIZE;
+
+        double sq_diff_sum = 0.0;
+        for (size_t j = 0; j < WINDOW_SIZE; ++j) {
+            double diff = cam_data->raw_pixels[i + j] - window_mean;
+            sq_diff_sum += diff * diff;
+        }
+        window_variances.push_back(sq_diff_sum / WINDOW_SIZE);
+    }
+    // We sort the array to easily find the median and the maximum
+    std::sort(window_variances.begin(), window_variances.end());
     
-    std::cout << "\n[DEBUG] SUM: " << sum << std::endl;
+    double median_variance = 0.0;
+    size_t n = window_variances.size();
+    if (n % 2 == 0) {
+        median_variance = (window_variances[n / 2 - 1] + window_variances[n / 2]) / 2.0;
+    } else {
+        median_variance = window_variances[n / 2];
+    }
 
-    size_t n = cam_data->raw_pixels.size();
-    double step_mean = sum / n;
+    // Prevent threshold from collapsing to zero if the ground is perfectly flat
+    if (median_variance < 1.0) {
+        median_variance = 1.0; 
+    }
 
-    std::cout << "[DEBUG] step_mean = " << step_mean << std::endl;
-    // Compute Z-score using population standard deviation
+    // 5.42 is the Chi-Square critical value multiplier for 99.9% confidence with a window of 4
+    double dynamic_threshold = median_variance * 5.42;
 
-    bool eval = step_mean >= 255;
+    // Hard minimum threshold (safety net) to prevent micro-jitters from triggering an alarm
+    // on incredibly smooth terrain where the median variance is near 0.
+    if (dynamic_threshold < 20.0) {
+        dynamic_threshold = 20.0;
+    }
 
-    std::cout << "[DEBUG] step_mean >= 255: " << eval << std::endl;
-    return eval;
+    // Because we sorted the vector earlier, the last element is our maximum variance
+    double max_variance = window_variances.back();
+
+     std::cout << "[DEBUG] Median Noise: " << median_variance 
+               << " | Dynamic Threshold: " << dynamic_threshold 
+               << " | Max Variance: " << max_variance << "\n";
+
+    return max_variance > dynamic_threshold;
 }
+
+IMUSensor& Rover::get_imu_sensor() { return imu_sensor_; }
+SpectrometerSensor& Rover::get_spect_sensor() { return spect_sensor_; }
+CameraSensor& Rover::get_cam_sensor() { return cam_sensor_; }
+DistanceSensor& Rover::get_dist_sensor() { return dist_sensor_; }
 
 SensorBuffer& Rover::get_imu_buffer() { return imu_buffer_; }
 SensorBuffer& Rover::get_spect_buffer() { return spect_buffer_; }
+SensorBuffer& Rover::get_cam_buffer() { return cam_buffer_; }
+SensorBuffer& Rover::get_dist_buffer() { return dist_buffer_; }
+
 FusionWorker& Rover::get_fusion_worker() { return fusion_worker_; }
 BatteryModel& Rover::get_battery() { return battery_; }

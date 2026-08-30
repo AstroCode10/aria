@@ -27,4 +27,6 @@ class PathPlanner {
 
         std::optional<size_t> get_next_step(const Grid& grid, uint64_t timestamp);
         void plan_path(uint64_t timestamp);
+        size_t get_start_node();
+        size_t get_goal_node();
 };

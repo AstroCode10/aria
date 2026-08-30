@@ -22,7 +22,7 @@ void PathPlanner::plan_path(uint64_t timestamp) {
         if (!curr_res_.has_value() || !is_valid_path_ || is_new_path_better_(res)) {
             curr_res_ = res;
             is_valid_path_ = true;
-            logger_ptr_->log_event(timestamp, LogLevel::INFO, "PATH_PLANNER", "Trajectory accepted/updated.");
+            logger_ptr_->log_event(timestamp, LogLevel::INFO, "PATH_PLANNER", "Trajectory updated");
         }
     }
 }
@@ -57,4 +57,12 @@ std::optional<size_t> PathPlanner::get_next_step(const Grid& grid, uint64_t time
     start_node_ = next_step;                        
 
     return next_step;
+}
+
+size_t PathPlanner::get_start_node() {
+    return start_node_;
+}
+
+size_t PathPlanner::get_goal_node() {
+    return goal_node_;
 }

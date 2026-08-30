@@ -26,6 +26,12 @@ int main() {
     Grid grid(WIDTH, HEIGHT);
     grid.generate();
 
+    // --- Seed Science Target Materials ---
+    grid.set_material(6, 7, MaterialType::HEMATITE);      // Target position
+    grid.set_material(8, 3, MaterialType::BASALT_ROCK);   // Basalt deposit
+    grid.set_material(2, 7, MaterialType::QUARTZ_SILICA); // Quartz feature
+    // All unassigned coordinates default to MaterialType::REGOLITH_DUST
+
     // Clear start and end areas
     grid.set_elev(0, 0, 0.0);
     for (size_t r = 0; r < 3; ++r) {
@@ -45,7 +51,7 @@ int main() {
     size_t goal_node = (HEIGHT * WIDTH) - 1;
 
     // Pass output log file path to Logger constructor
-    Logger logger("mission.log");
+    Logger logger("logs/mission.log");
     uint64_t current_sim_time = 1000; // Sim timestamp in ms
 
     // 3. Instantiate PathPlanner Brain

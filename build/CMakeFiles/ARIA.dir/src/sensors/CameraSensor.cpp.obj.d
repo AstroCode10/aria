@@ -192,6 +192,18 @@ CMakeFiles/ARIA.dir/src/sensors/CameraSensor.cpp.obj: \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_numeric.h \
  C:/msys64/ucrt64/include/c++/15.2.0/pstl/glue_numeric_defs.h \
  C:/msys64/ucrt64/include/c++/15.2.0/pstl/execution_defs.h \
+ C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/materials/MaterialMap.hpp \
+ C:/msys64/ucrt64/include/c++/15.2.0/unordered_map \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/unordered_map.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/hashtable.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/hashtable_policy.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/ext/aligned_buffer.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/node_handle.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/erase_if.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/functional \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/std_function.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/array \
+ C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/materials/MaterialType.hpp \
  C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/constants/Constants.hpp \
  C:/msys64/ucrt64/include/c++/15.2.0/algorithm \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/stl_algo.h \
@@ -211,7 +223,6 @@ CMakeFiles/ARIA.dir/src/sensors/CameraSensor.cpp.obj: \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/shared_ptr_base.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/allocated_ptr.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/unique_ptr.h \
- C:/msys64/ucrt64/include/c++/15.2.0/ext/aligned_buffer.h \
  C:/msys64/ucrt64/include/c++/15.2.0/ext/concurrence.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/align.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/chrono_io.h \
@@ -225,7 +236,6 @@ CMakeFiles/ARIA.dir/src/sensors/CameraSensor.cpp.obj: \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/locale_conv.h \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/quoted_string.h \
  C:/msys64/ucrt64/include/c++/15.2.0/format \
- C:/msys64/ucrt64/include/c++/15.2.0/array \
  C:/msys64/ucrt64/include/c++/15.2.0/charconv \
  C:/msys64/ucrt64/include/c++/15.2.0/optional \
  C:/msys64/ucrt64/include/c++/15.2.0/span \

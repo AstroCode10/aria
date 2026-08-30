@@ -48,11 +48,14 @@ void Grid::clear_hazard(const size_t row, const size_t col) {
     grid_[row][col] = 0.0;
 }
 
-// Fixed signature from int to double
 void Grid::set_elev(const size_t row, const size_t col, const double new_elev) {
     if (grid_[row][col] != INF) {
         grid_[row][col] = new_elev;
     }
+}
+
+void Grid::set_material(const size_t row, const size_t col, MaterialType material){
+    material_map_.set_material(row, col, material);
 }
 
 size_t Grid::get_width() const {
@@ -65,6 +68,10 @@ size_t Grid::get_height() const {
 
 double Grid::get_elev(const size_t row, const size_t col) const {
     return grid_[row][col];
+}
+
+MaterialType Grid::get_material(const size_t row, const size_t col) const{
+    return material_map_.get_material(row, col);
 }
 
 bool Grid::is_hazard(const size_t row, const size_t col) const {

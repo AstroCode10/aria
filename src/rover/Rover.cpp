@@ -65,7 +65,9 @@ void Rover::step(double x, double y, double yaw, double dt, uint64_t timestamp) 
         SensorMeasurement cam_meas = cam_sensor_.read_data();
 
         if (is_anomaly(cam_meas)) {
-                // Take the reading and attach the timestamp
+            // Take the reading and attach the timestamp
+            MaterialType mat = grid_ptr_->get_material(static_cast<int>(x), static_cast<int>(y));
+            spect_sensor_.set_target_material(mat);
             SensorMeasurement spect_meas = spect_sensor_.read_data();
             spect_meas.timestamp = timestamp;
             
@@ -95,7 +97,7 @@ void Rover::step(double x, double y, double yaw, double dt, uint64_t timestamp) 
     }
 }
 
-bool Rover::is_anomaly(SensorMeasurement& cam_meas){
+bool Rover::is_anomaly(SensorMeasurement& cam_meas) {
     const auto* cam_data = std::get_if<CameraData>(&cam_meas.data);
     if (!cam_data || cam_data->raw_pixels.empty()) {
         return false; 
@@ -103,16 +105,25 @@ bool Rover::is_anomaly(SensorMeasurement& cam_meas){
 
     double sum = 0.0;
 
+    std::cout << "[DEBUG] RAW PIXELS: ";
+
     for (uint8_t pixel : cam_data->raw_pixels) {
+        std::cout << static_cast<int>(pixel) << "    ";
         sum += pixel;
     }
-    double step_mean = sum / cam_data->raw_pixels.size();
+    
+    std::cout << "\n[DEBUG] SUM: " << sum << std::endl;
 
-    // 2. Compute Z-score relative to regolith baseline
-    double z_score = std::abs(step_mean - Constants::REGOLISH_DUST_MEAN) / Constants::REGOLITH_DUST_STD_DEV ;
+    size_t n = cam_data->raw_pixels.size();
+    double step_mean = sum / n;
 
-    // 3. Trigger science payload if 3-sigma threshold is breached
-    return z_score > 3.0;
+    std::cout << "[DEBUG] step_mean = " << step_mean << std::endl;
+    // Compute Z-score using population standard deviation
+
+    bool eval = step_mean >= 255;
+
+    std::cout << "[DEBUG] step_mean >= 255: " << eval << std::endl;
+    return eval;
 }
 
 SensorBuffer& Rover::get_imu_buffer() { return imu_buffer_; }

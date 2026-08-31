@@ -125,10 +125,6 @@ ARIA is a **software simulation**, not flight-certified rover software or a phys
 
 Potential next steps include mission replay/visualization, larger terrain maps, configurable mission scenarios, stronger fusion validation, and hardware-in-the-loop testing.
 
-## Development Log
-
-The repository also includes a chronological development log documenting ARIA's engineering decisions, mathematical models, debugging process, failed approaches, and integration milestones.
-
 ---
 
 **ARIA — Autonomous Reconnaissance and Intelligence Architecture**

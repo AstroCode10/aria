@@ -1,8 +1,11 @@
 // Sensor.hpp
 
 #pragma once
-#include <iostream>
+
 #include "SensorData.hpp"
+
+#include <iostream>
+
 
 class Sensor {
     private:

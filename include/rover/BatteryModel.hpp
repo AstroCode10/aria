@@ -17,7 +17,7 @@ class BatteryModel {
         
         // Getters for rover state decision-making
         [[nodiscard]] double get_soc() const;                // State of Charge (0.0 to 1.0)
-        [[nodiscard]] double get_curr_energy() const;     // Current energy remaining
+        [[nodiscard]] double get_curr_capacity() const;     // Current energy remaining
         [[nodiscard]] double get_max_capacity() const;      // Total capacity
         [[nodiscard]] bool is_depleted() const;             // Emergency check (SoC == 0)
 };

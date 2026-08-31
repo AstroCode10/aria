@@ -144,6 +144,11 @@ CMakeFiles/ARIA.dir/src/sensors/IMUSensor.cpp.obj: \
  C:/msys64/ucrt64/include/c++/15.2.0/pstl/glue_numeric_defs.h \
  C:/msys64/ucrt64/include/c++/15.2.0/pstl/execution_defs.h \
  C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/sensors/Sensor.hpp \
+ C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/sensors/SensorData.hpp \
+ C:/msys64/ucrt64/include/c++/15.2.0/variant \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/enable_special_members.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/monostate.h \
+ C:/msys64/ucrt64/include/c++/15.2.0/bits/parse_numbers.h \
  C:/msys64/ucrt64/include/c++/15.2.0/iostream \
  C:/msys64/ucrt64/include/c++/15.2.0/ostream \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/ostream.h \
@@ -189,11 +194,6 @@ CMakeFiles/ARIA.dir/src/sensors/IMUSensor.cpp.obj: \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/ostream.tcc \
  C:/msys64/ucrt64/include/c++/15.2.0/istream \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/istream.tcc \
- C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/sensors/SensorData.hpp \
- C:/msys64/ucrt64/include/c++/15.2.0/variant \
- C:/msys64/ucrt64/include/c++/15.2.0/bits/enable_special_members.h \
- C:/msys64/ucrt64/include/c++/15.2.0/bits/monostate.h \
- C:/msys64/ucrt64/include/c++/15.2.0/bits/parse_numbers.h \
  C:/MYWORK~1/PROGRA~1/C__~1/Projects/ARIA/include/constants/Constants.hpp \
  C:/msys64/ucrt64/include/c++/15.2.0/chrono \
  C:/msys64/ucrt64/include/c++/15.2.0/bits/chrono.h \

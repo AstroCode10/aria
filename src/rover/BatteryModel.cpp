@@ -22,7 +22,7 @@ double BatteryModel::get_soc() const {
     return curr_capacity_ / max_capacity_;
 }
 
-double BatteryModel::get_curr_energy() const {
+double BatteryModel::get_curr_capacity() const {
     return curr_capacity_;
 }   
 

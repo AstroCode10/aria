@@ -1,29 +1,64 @@
+# ==========================================
 # Build output
+# ==========================================
+
 build/
+build-linux/
+
 *.o
+*.obj
 *.out
 *.exe
 *.a
 *.so
+*.dll
+*.dylib
 
+# ==========================================
 # CMake generated files
+# ==========================================
+
 CMakeCache.txt
 CMakeFiles/
 cmake_install.cmake
+compile_commands.json
 Makefile
 
-# Generated telemetry logs (except a sample)
-logs/
+# ==========================================
+# Generated telemetry logs
+# ==========================================
+
+logs/*
 !logs/sample_mission.log
 
+*.log
+
+# ==========================================
+# Debug / temporary files
+# ==========================================
+
+*.tmp
+*.temp
+*.bak
+*.core
+
+# ==========================================
 # IDE / editor config
+# ==========================================
+
 .vscode/
 .idea/
+
 *.swp
 *.swo
 
-# macOS junk
+# ==========================================
+# OS junk
+# ==========================================
+
+# macOS
 .DS_Store
 
-# Windows junk
+# Windows
 Thumbs.db
+desktop.ini
